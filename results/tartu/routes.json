@@ -1,0 +1,406 @@
+{
+ "matched": 11921,
+ "train": 8856,
+ "test": 3065,
+ "behaviour": {
+  "detour_median": 9.96087,
+  "detour_mean": 17.4517,
+  "within_5": 29.4438,
+  "bike_share": 43.4472,
+  "bike_share_short": 29.084,
+  "main_share": 4.84686,
+  "main_share_short": 19.2523,
+  "by_kind": {
+   "electric": {
+    "detour": 10.572,
+    "bike_share": 43.7145,
+    "km": 2.38674,
+    "n": 9625
+   },
+   "regular": {
+    "detour": 7.64376,
+    "bike_share": 41.7302,
+    "km": 1.40227,
+    "n": 2296
+   }
+  }
+ },
+ "preferences": {
+  "weights": {
+   "bike": -0.376593,
+   "busy": 0.449424,
+   "main": 0.609916,
+   "rough": 0.00103785,
+   "climb": 11.3005
+  },
+  "feels_like": {
+   "bike": 0.686195,
+   "busy": 1.56741,
+   "main": 1.84028,
+   "rough": 1.00104
+  },
+  "climb_metres": 11.3005,
+  "train_overlap": [
+   54.6435,
+   57.1068
+  ]
+ },
+ "turns": {
+  "junctions": 210640,
+  "ways_out": 2.44893,
+  "random": 42.7203,
+  "straight on": 72.7108,
+  "shortest way": 77.6524,
+  "what others did": 83.6161,
+  "turn model": 87.0338,
+  "importance": [
+   [
+    "others did next",
+    65.8069
+   ],
+   [
+    "extra metres",
+    10.6948
+   ],
+   [
+    "angle to goal",
+    7.2331
+   ],
+   [
+    "extra share",
+    5.60791
+   ],
+   [
+    "popularity gap",
+    4.34148
+   ],
+   [
+    "turn angle",
+    1.53068
+   ],
+   [
+    "metres left",
+    1.45595
+   ],
+   [
+    "others seen",
+    1.34635
+   ],
+   [
+    "popularity",
+    0.884308
+   ],
+   [
+    "uphill",
+    0.512692
+   ],
+   [
+    "ways out",
+    0.377016
+   ],
+   [
+    "traffic stress",
+    0.101727
+   ],
+   [
+    "rough",
+    0.0745863
+   ],
+   [
+    "bike lane",
+    0.0325103
+   ]
+  ]
+ },
+ "ranker": {
+  "best_of_three": 67.7605,
+  "best_candidate": 77.6306,
+  "by_way": {
+   "shortest": {
+    "overlap": 54.0539,
+    "share_of_rides": 100.0,
+    "chosen": 20.4568
+   },
+   "taste": {
+    "overlap": 55.3597,
+    "share_of_rides": 100.0,
+    "chosen": 7.07993
+   },
+   "crowd, light": {
+    "overlap": 58.812,
+    "share_of_rides": 100.0,
+    "chosen": 16.3132
+   },
+   "crowd, medium": {
+    "overlap": 58.6502,
+    "share_of_rides": 100.0,
+    "chosen": 5.1876
+   },
+   "crowd, wide": {
+    "overlap": 56.9251,
+    "share_of_rides": 100.0,
+    "chosen": 2.8385
+   },
+   "crowd, strong": {
+    "overlap": 56.4901,
+    "share_of_rides": 100.0,
+    "chosen": 4.82871
+   },
+   "typical ride": {
+    "overlap": 59.1718,
+    "share_of_rides": 86.2316,
+    "chosen": 29.1028
+   },
+   "second typical ride": {
+    "overlap": 51.32,
+    "share_of_rides": 62.186,
+    "chosen": 4.20881
+   },
+   "third typical ride": {
+    "overlap": 44.2817,
+    "share_of_rides": 38.6949,
+    "chosen": 0.91354
+   },
+   "typical ride back": {
+    "overlap": 54.5951,
+    "share_of_rides": 85.155,
+    "chosen": 9.07015
+   }
+  },
+  "trees": 510,
+  "riders_agree": 55.2297,
+  "model_same_rides": 61.2163,
+  "same_pair_share": 86.2316,
+  "by_rides": [
+   {
+    "from": 1,
+    "to": 3,
+    "model": 53.9791,
+    "agree": 51.0061,
+    "n": 842
+   },
+   {
+    "from": 3,
+    "to": 8,
+    "model": 60.3929,
+    "agree": 54.2788,
+    "n": 1108
+   },
+   {
+    "from": 8,
+    "to": 20,
+    "model": 69.888,
+    "agree": 60.5362,
+    "n": 627
+   },
+   {
+    "from": 20,
+    "to": 999,
+    "model": 84.9854,
+    "agree": 74.6626,
+    "n": 66
+   }
+  ],
+  "importance": [
+   [
+    "agreement with other candidates",
+    13.2761
+   ],
+   [
+    "covered by other candidates",
+    9.06994
+   ],
+   [
+    "length",
+    8.31399
+   ],
+   [
+    "length against shortest",
+    7.37535
+   ],
+   [
+    "average typical ride",
+    6.02559
+   ],
+   [
+    "turns others made",
+    5.99247
+   ],
+   [
+    "closest typical ride",
+    5.64525
+   ],
+   [
+    "climb",
+    5.52033
+   ],
+   [
+    "rides on the pair",
+    4.59112
+   ],
+   [
+    "popularity",
+    4.49868
+   ],
+   [
+    "least popular part",
+    4.41092
+   ],
+   [
+    "bike lane share",
+    4.20665
+   ]
+  ]
+ },
+ "ladder": {
+  "shortest path": {
+   "overlap": 54.0539,
+   "nearly_all": 21.1746,
+   "mostly_wrong": 47.0147
+  },
+  "learned street taste": {
+   "overlap": 55.3597,
+   "nearly_all": 21.8597,
+   "mostly_wrong": 46.1664
+  },
+  "streets others used": {
+   "overlap": 58.6502,
+   "nearly_all": 25.8401,
+   "mostly_wrong": 40.7178
+  },
+  "turn by turn model": {
+   "overlap": 55.0965,
+   "nearly_all": 21.7618,
+   "mostly_wrong": 46.5253
+  },
+  "pick among candidates": {
+   "overlap": 59.9712,
+   "nearly_all": 27.9282,
+   "mostly_wrong": 39.1517
+  }
+ },
+ "seen_pair": {
+  "share": 86.2316,
+  "overlap_seen": 61.2163,
+  "overlap_new": 52.173
+ },
+ "by_length": [
+  {
+   "from": 0,
+   "to": 1000,
+   "shortest": 75.9375,
+   "model": 81.8832,
+   "n": 536
+  },
+  {
+   "from": 1000,
+   "to": 2000,
+   "shortest": 56.7929,
+   "model": 63.0006,
+   "n": 906
+  },
+  {
+   "from": 2000,
+   "to": 3000,
+   "shortest": 51.1251,
+   "model": 56.3966,
+   "n": 674
+  },
+  {
+   "from": 3000,
+   "to": 5000,
+   "shortest": 43.8109,
+   "model": 49.4292,
+   "n": 722
+  },
+  {
+   "from": 5000,
+   "to": 20000,
+   "shortest": 32.725,
+   "model": 40.2843,
+   "n": 227
+  }
+ ],
+ "heading": [
+  {
+   "after": 0.0,
+   "top1": 7.60196,
+   "top3": 18.7276,
+   "habit": 7.27569,
+   "nearest": 0.0,
+   "error_m": 1600.13
+  },
+  {
+   "after": 10.0,
+   "top1": 13.54,
+   "top3": 31.5171,
+   "habit": 7.27569,
+   "nearest": 0.0,
+   "error_m": 1047.85
+  },
+  {
+   "after": 20.0,
+   "top1": 17.031,
+   "top3": 38.9886,
+   "habit": 7.27569,
+   "nearest": 0.163132,
+   "error_m": 885.77
+  },
+  {
+   "after": 30.0,
+   "top1": 18.5318,
+   "top3": 44.0131,
+   "habit": 7.27569,
+   "nearest": 0.587276,
+   "error_m": 790.642
+  },
+  {
+   "after": 40.0,
+   "top1": 22.4796,
+   "top3": 51.8434,
+   "habit": 7.27569,
+   "nearest": 1.79445,
+   "error_m": 631.475
+  },
+  {
+   "after": 50.0,
+   "top1": 28.8418,
+   "top3": 59.5432,
+   "habit": 7.27569,
+   "nearest": 9.46166,
+   "error_m": 516.198
+  },
+  {
+   "after": 60.0,
+   "top1": 38.3361,
+   "top3": 68.2219,
+   "habit": 7.27569,
+   "nearest": 15.2365,
+   "error_m": 314.802
+  },
+  {
+   "after": 70.0,
+   "top1": 50.4405,
+   "top3": 76.1827,
+   "habit": 7.27569,
+   "nearest": 23.9152,
+   "error_m": 0.0
+  },
+  {
+   "after": 80.0,
+   "top1": 63.491,
+   "top3": 83.9804,
+   "habit": 7.27569,
+   "nearest": 41.8923,
+   "error_m": 0.0
+  },
+  {
+   "after": 90.0,
+   "top1": 73.7684,
+   "top3": 89.7553,
+   "habit": 7.27569,
+   "nearest": 73.4747,
+   "error_m": 0.0
+  }
+ ]
+}

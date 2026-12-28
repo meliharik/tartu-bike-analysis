@@ -1,168 +1,232 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tartu Smart Bike – Interactive Gallery</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #0f172a;
-      --card: #111827;
-      --text: #e5e7eb;
-      --accent: #38bdf8;
-      --muted: #94a3b8;
-      --shadow: 0 20px 60px rgba(0,0,0,0.35);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background: linear-gradient(135deg, #0b1224, #0f172a 40%, #0b1224 75%);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 32px 16px 64px;
-    }
-    .page {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    header {
-      background: rgba(17, 24, 39, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.15);
-      border-radius: 18px;
-      padding: 28px 28px 24px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(56,189,248,0.12); color: #7dd3fc; font-weight: 600; letter-spacing: 0.02em; font-size: 13px; }
-    h1 { margin: 10px 0 6px; font-size: 32px; letter-spacing: -0.02em; }
-    p.lead { margin: 6px 0 0; color: var(--muted); max-width: 780px; }
-    .grid { display: grid; gap: 18px; margin-top: 22px; }
-    .cards { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .card {
-      background: rgba(17, 24, 39, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .card h3 { margin: 0 0 6px; font-size: 18px; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-    img, iframe {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
-      background: #0b1224;
-    }
-    iframe { min-height: 520px; }
-    a.cta {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(56,189,248,0.35);
-      color: #7dd3fc; text-decoration: none; font-weight: 600; letter-spacing: 0.01em;
-      transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
-    }
-    a.cta:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(56,189,248,0.22); border-color: rgba(56,189,248,0.6); }
-    .section-title { margin: 34px 0 12px; font-size: 22px; letter-spacing: -0.01em; }
-    .footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
-    @media (max-width: 640px) {
-      body { padding: 20px 12px 40px; }
-      h1 { font-size: 26px; }
-      iframe { min-height: 420px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tartu, first summer</title>
+<meta name="description" content="Every ride of July 2019, the first full month of Tartu's bike share, and 11,921 of them followed street by street.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Tartu, first summer">
+<meta property="og:description" content="Every ride of July 2019, the first full month of Tartu's bike share, and 11,921 of them followed street by street.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meliharik.github.io/tartu-bike-analysis/">
+<meta property="og:image" content="https://meliharik.github.io/tartu-bike-analysis/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://meliharik.github.io/tartu-bike-analysis/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f3f3f1'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/finlandica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=1">
+<script type="module" src="page.js?v=1"></script>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="badge">Tartu Smart Bike · July 2019</div>
-      <h1>Interactive Findings & Visual Gallery</h1>
-      <p class="lead">
-        Explore the key results from temporal, spatial, statistical, machine learning, and network analyses of the Tartu Smart Bike system. All assets are generated from the open dataset and live in this repository.
-      </p>
-      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
-        <a class="cta" href="https://github.com/meliharik/tartu-bike-analysis" target="_blank">View on GitHub</a>
-        <a class="cta" href="./reports/eda_report.md" target="_blank">Read full EDA report (Markdown)</a>
-      </div>
-    </header>
-
-    <h2 class="section-title">Time Series & Forecasting</h2>
-    <div class="grid cards">
-      <div class="card">
-        <h3>Seasonal Decomposition</h3>
-        <div class="meta">Hourly demand · trend / seasonal / residual</div>
-        <img src="./visualizations/statistical/seasonal_decomposition.png" alt="Seasonal decomposition">
-      </div>
-      <div class="card">
-        <h3>Forecast (SARIMA)</h3>
-        <div class="meta">1-week ahead demand prediction</div>
-        <img src="./visualizations/time_series/hourly_pattern.png" alt="Hourly pattern">
-      </div>
+<a class="skip" href="#main">Skip to the findings</a>
+<header class="bar">
+  <a class="home" href="https://meliharik.github.io/nordic-bikes/">Nordic bikes</a>
+  <a href="https://meliharik.github.io/norway-bike-analysis/">Norway</a>
+  <a href="https://meliharik.github.io/helsinki-bike-analysis/">Helsinki</a>
+  <a href="https://meliharik.github.io/tartu-bike-analysis/" aria-current="page">Tartu</a>
+  <button class="contents" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+</header>
+<nav class="toc" id="toc" aria-label="Contents"></nav>
+<main id="main">
+<section class="hero" aria-label="Real paths of rides in Tartu on 26 July 2019">
+  <canvas aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Tartu, first summer</h1>
+    <p>On 8 June 2019 Tartu put 750 bikes on its streets, two thirds of them with a motor. This page follows every ride of the first full month. On four days the bikes also reported where they were. The lines are real paths.</p>
+  </div>
+  <div class="deck">
+    <button class="play" type="button" aria-label="Pause"></button>
+    <span class="clock">06:00</span>
+    <span class="where"></span>
+    <div class="scrub"><input type="range" min="0" max="86400" value="0" aria-label="Time of day"></div>
+  </div>
+</section>
+<section class="part" id="month">
+  <div class="split">
+    <div class="words">
+      <h2>One month here, one year there</h2>
+      <p>Riders made 137,047 rides in July 2019. The bikes of Trondheim, a city twice the size, needed all of 2023 for 136,467.</p>
+      <p>Each bike went out 7.3 times a day. Two in three rides used the free trial that came with the launch.</p>
     </div>
-
-    <h2 class="section-title">Statistical Insights</h2>
-    <div class="grid cards">
-      <div class="card">
-        <h3>User Segmentation</h3>
-        <div class="meta">3 usage segments</div>
-        <img src="./visualizations/statistical/user_segmentation.png" alt="User segmentation">
-      </div>
-      <div class="card">
-        <h3>Community Detection</h3>
-        <div class="meta">Louvain communities</div>
-        <img src="./visualizations/statistical/community_distribution.png" alt="Community distribution">
-      </div>
-      <div class="card">
-        <h3>Centrality Metrics</h3>
-        <div class="meta">NetworkX centralities</div>
-        <img src="./visualizations/statistical/centrality_metrics.png" alt="Centrality metrics">
-      </div>
-      <div class="card">
-        <h3>Station Network</h3>
-        <div class="meta">73 stations · 3,520 routes</div>
-        <img src="./visualizations/statistical/station_network.png" alt="Station network">
-      </div>
-    </div>
-
-    <h2 class="section-title">Machine Learning</h2>
-    <div class="grid cards">
-      <div class="card">
-        <h3>User Behavior Clustering</h3>
-        <div class="meta">K-means clusters</div>
-        <img src="./visualizations/ml/user_behavior_clustering.png" alt="User behavior clustering">
-      </div>
-      <div class="card">
-        <h3>Anomaly Detection</h3>
-        <div class="meta">Isolation Forest results</div>
-        <img src="./visualizations/ml/anomaly_detection.png" alt="Anomaly detection">
-      </div>
-    </div>
-
-    <h2 class="section-title">Interactive Maps & Charts</h2>
-    <div class="grid cards">
-      <div class="card">
-        <h3>GPS Heatmap</h3>
-        <div class="meta">Folium · zoom & pan</div>
-        <iframe title="GPS Heatmap" src="./visualizations/interactive_heatmap.html"></iframe>
-      </div>
-    </div>
-
-    <h2 class="section-title">How to reproduce</h2>
-    <div class="card">
-      <p class="meta">Local reproduction</p>
-      <p>Install dependencies and run:</p>
-      <pre style="white-space: pre-wrap; background: #0b1224; padding: 12px; border-radius: 12px; border:1px solid rgba(148,163,184,0.22); color: var(--text); font-size: 14px;">pip install -r requirements.txt
-python scripts/01_data_preprocessing.py
-python scripts/02_run_eda.py</pre>
-      <p class="meta">Streamlit dashboard</p>
-      <pre style="white-space: pre-wrap; background: #0b1224; padding: 12px; border-radius: 12px; border:1px solid rgba(148,163,184,0.22); color: var(--text); font-size: 14px;">streamlit run dashboard.py</pre>
-    </div>
-
-    <div class="footer">
-      Built from open Tartu Smart Bike data (July 2019). All visualizations and HTML assets are generated by the analysis scripts in this repository.
+    <figure>
+      <h3>Rides on each day of July 2019</h3>
+      <div class="plot" id="days"></div>
+      <figcaption>The quietest day, Saturday the 6th, was 13 degrees and wet. The busiest, Tuesday the 23rd, was 22 degrees and dry.</figcaption>
+    </figure>
+  </div>
+  <div class="split flip">
+    <figure><h3>Rides by hour and weekday</h3><div id="weekgrid"></div><figcaption>The stands lock from one to five in the morning.</figcaption></figure>
+    <div class="words">
+      <h2>No morning rush to speak of</h2>
+      <p>In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. A weekend day carries 84% of a workday. Students are away in July, and people were trying out something new.</p>
     </div>
   </div>
+</section>
+
+<section class="part" id="fun">
+  <div class="split">
+    <div class="words">
+      <h2>More than a third of the rides were for the ride</h2>
+      <p>Every pair of stands has a time that a direct ride needs. In Tartu 37% of all rides took far longer than that, with detours, stops, or no hurry at all. In the Norwegian cities it is 14% to 16%.</p>
+      <p>It was not the free trial. People with a bus card or a yearly pass wandered as often (37% and 37%) as people who paid nothing (35%). Only day tickets stand out, with 61%.</p>
+<details class="more"><summary>How a ride is called wandering</summary><div><p>Expected time comes from distance and climb of the likely route. The ratio of real to expected time falls into two overlapping bell curves, a narrow one around the direct ride and a wide one far to the right. Each ride belongs to the wide one with some probability, and the share is the average of those. Rides back to the same stand are not counted here. They would add another 11% of all rides.</p></div></details>    </div>
+    <div>
+      <figure><h3>Share of wandering rides</h3><div id="wander"></div></figure>
+      <figure style="margin-top:52px"><h3>Share of wandering rides through the day, Tartu</h3><div class="plot" id="wanderday"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="concert">
+  <div class="split flip">
+    <figure>
+      <h3>Bikes at the stand called Metallica parkla, 18 July 2019</h3>
+      <div class="plot" id="metallica"></div>
+      <figcaption>Every half hour. Above the line bikes arrive, below they leave.</figcaption>
+    </figure>
+    <div class="words">
+      <h2>For one night there was a station called Metallica</h2>
+      <p>On 18 July the band played on the old airfield outside the city. The data has a stand that exists only that day, named after the car park beside it. 178 bikes came before and during the show, 137 left again, 99 of them after ten at night.</p>
+      <p>Researchers later used the GPS points of that day to map where the crowd went.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="motor">
+  <div class="split">
+    <div class="words">
+      <h2>The motor cancels the hill</h2>
+      <p>Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs 23% more time than the way down at a slope of about two percent. On an electric bike it costs nothing that can be measured.</p>
+      <p>The effect reaches the trucks. Regular bikes drift downhill and pile up at the bottom, 0.3 points for every ten metres. Electric bikes stay where they are. In Bergen, without motors, the drift is 8.0 points.</p>
+    </div>
+    <figure><h3>Extra time uphill, same pair of stations in both directions</h3><div class="plot" id="climb"></div></figure>
+  </div>
+</section>
+
+<section class="part" id="paths">
+  <div class="lead">
+    <h2>Riders pay ten percent extra for a calmer street</h2>
+    <p>On four days the bikes sent their position every 5 seconds, 1.5 million points in all. Matched to the street map, that gives 11,921 rides with a known path. The typical ride is 10% longer than the shortest way, and the extra metres buy something: 43% of the distance is on cycling infrastructure instead of 29%, and only 5% on main roads instead of 19%.</p>
+  </div>
+  <figure>
+    <div class="pickrow" id="streetpick"></div>
+    <div class="map" id="streets"></div>
+    <figcaption id="streetnote"></figcaption>
+  </figure>
+  <div class="split">
+    <div class="words">
+      <h2>What a metre feels like</h2>
+      <p>Search for the street prices that make the cheapest path look most like the paths people rode, and you read their taste. A metre beside heavy traffic feels like 1.8 metres. A metre on a cycle path feels like 69 centimetres. Every metre of climb is worth a detour of 11 metres.</p>
+    </div>
+    <figure><h3>Perceived length of one metre</h3><div id="taste"></div><figcaption>Found on 700 rides from three days by random search. A calm street counts as one.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part act" id="ml">
+  <div class="lead">
+    <h2>The interesting part</h2>
+    <p>Can a machine ride like the people of Tartu? It learned from 18, 19 and 25 July. Then it was asked about Friday the 26th, 3,065 rides it had never seen.</p>
+  </div>
+</section>
+
+<section class="part" id="route" style="padding-top:clamp(70px,8vw,120px)">
+  <div class="split">
+    <div class="words">
+      <h2>Given start and end, which streets?</h2>
+      <p>The shortest path shares 54% of the way with the real ride. Prefer streets that others used and it is 59%. The best model collects up to ten candidate paths, among them real rides of other people, and learns to pick one. It gets 60%. If it may name three, the best of them shares 68%.</p>
+      <p>That sounds modest until you ask how much two people agree. Take two rides between the same stands and they share 55% of the way. On those rides the model reaches 61%. It knows you better than the person who rode there yesterday.</p>
+    </div>
+    <figure>
+      <h3>Share of the real path that the prediction covers</h3>
+      <div id="routeladder"></div>
+      <figcaption>A piece of street counts as covered when the prediction passes within 25 metres. 3,065 test rides.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <h3>Fourteen test rides, from the worst guess to the best</h3>
+    <div class="slide" style="max-width:640px;margin:6px 0 10px"><output id="ridename"></output><input class="plain" type="range" min="0" max="13" step="1" value="8" id="ride" aria-label="Test ride"></div>
+    <div class="map" id="ridemap"></div>
+  </figure>
+  <div class="split flip">
+    <figure><h3>Right way out of a junction</h3><div id="junctions"></div><figcaption>210,640 junctions with 2.4 ways to go on average.</figcaption></figure>
+    <div class="words">
+      <h2>Right at every corner, lost at the end</h2>
+      <p>Another model decides turn by turn. At a single junction it is right 87% of the time. Let it ride alone from start to end and it shares only 55% of the path. One wrong corner and every later one is asked from the wrong street. Small errors do not add up on a ride, they multiply.</p>
+      <p>What helps most is memory: what others did next on the same piece of street carries 66% of the decision.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="heading">
+  <div class="lead">
+    <h2>Halfway there, the bike gives itself away</h2>
+    <p>Now hide the end. All the model sees is where the bike has been so far. Drag the ride forward and watch the list of likely ends shrink.</p>
+  </div>
+  <div class="split flip">
+    <figure>
+      <div class="map" id="headmap"></div>
+      <div class="slide" style="margin-top:8px"><output id="headname"></output><input class="plain" type="range" min="0" max="9" step="1" value="4" id="head" aria-label="Share of the ride seen"></div>
+      <div class="pickrow" id="headpick" style="margin-top:6px"></div>
+    </figure>
+    <div class="words">
+      <div id="headlist"></div>
+    </div>
+  </div>
+  <div class="split">
+    <div class="words">
+      <h2>From one kilometre and a half to five hundred metres</h2>
+      <p>At the moment of unlocking, the first guess is right for 8% of the rides and off by 1,600 metres in the middle case. Halfway through the ride it is right for 29% and off by 516 metres. At 80% of the way it is right for 63%.</p>
+      <p>An operator could use this. A stand that is about to fill up is known minutes before the bikes arrive.</p>
+    </div>
+    <figure><h3>Right destination by share of the ride seen</h3><div class="plot" id="headcurve"></div></figure>
+  </div>
+</section>
+
+<section class="part" id="forecast">
+  <div class="split">
+    <div class="words">
+      <h2>One month is not enough to learn a city</h2>
+      <p>My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. The models learn the weather of particular days and mistake it for a law.</p>
+      <p>How the two graphs work, and what they found with years of data, is on the <a href="https://meliharik.github.io/nordic-bikes/#graphs">page about all five cities</a>.</p>
+    </div>
+    <div>
+      <figure><h3>Explained change between hours and stations, last week of July</h3><div id="ladder"></div><figcaption>The dashed line is the ceiling: 77%. The rest is the luck of single riders.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="method">
+  <div class="lead"><h2>How it was made</h2></div>
+  <div class="split">
+    <div class="words">
+      <p>The city published every ride of July 2019 and the GPS points of 18, 19, 25 and 26 July. Weather is hourly from Open Meteo, streets and places are from OpenStreetMap, heights from open terrain tiles.</p>
+      <p>A path was kept when the matched streets stayed close to the points and the ride went somewhere: 11,921 of 18,988 rides with GPS. Round trips and rides that circle were left out, because a shortest path says nothing about them.</p>
+      <p>This is one month, the first one, in the middle of the holidays. It shows how a new system starts. It does not show an ordinary year.</p>
+    </div>
+    <figure>
+      <h3>From the published file to the rides on this page</h3>
+      <table><tbody>
+<tr><td>Rows in workbook</td><td class="n">170,023</td></tr><tr><td>Technician records</td><td class="n">10,060</td></tr><tr><td>Unknown starts repaired from the last stop</td><td class="n">19,655</td></tr><tr><td>False starts under one minute</td><td class="n">21,513</td></tr><tr><td>Not at a public station</td><td class="n">1,036</td></tr><tr><td>Longer than three hours</td><td class="n">340</td></tr><tr><td>Trips kept</td><td class="n">137,047</td></tr>      </tbody></table>
+    </figure>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="cols">
+    <div><p>Rides and GPS: Tartu City Government, CC BY 3.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.</p>
+<p>For the reasons: <a href="https://tartu.ee/en/news/tartu-bike-share-system-to-launch-on-8-june">launch on 8 June 2019 with 750 bikes</a>, <a href="https://mobilitylab.ut.ee/?p=1175">the night lock</a>, <a href="https://interregeurope.eu/sites/default/files/2024-11/Tartu%20smart%20bike%20share%20by%20Sven%20Tobreluts%20from%20the%20Association%20of%20Municipalities%20of%20Tartu%20County%2C%20Estonia.pdf">the temporary stand for the concert</a>.</p>
+</div>
+    <div>
+      <p><a href="https://github.com/meliharik/tartu-bike-analysis">Code and data notes for this page</a></p>
+      <p><a href="https://github.com/meliharik/nordic-bikes">The shared Python package</a></p>
+    </div>
+    <div>
+      <p>By <a href="https://meliharik.dev">Melih Arık</a>, University of Tartu, December 2026.</p>
+      <p>Typefaces: Finlandica from Helsinki and Schibsted Grotesk from Oslo.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
-
