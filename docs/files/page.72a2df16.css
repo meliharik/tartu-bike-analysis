@@ -92,13 +92,6 @@ body {
 .cut #doors {
   visibility: hidden !important;
 }
-/* the words wait until the photo has made room */
-.cut .now .panel {
-  transition-delay: 0.25s;
-}
-.cut.doors .now .panel {
-  transition-delay: 0.55s;
-}
 h1,
 h2,
 h3,
@@ -284,6 +277,11 @@ section {
   opacity: 1;
   translate: 0 0;
 }
+/* the words wait until there is room for them */
+.wait .now .panel {
+  opacity: 0;
+  translate: 0 12px;
+}
 .read,
 .say {
   display: grid;
@@ -341,6 +339,9 @@ section {
 }
 .now .bars dl div::after {
   transform: none;
+}
+.wait .now .bars dl div::after {
+  transform: scaleX(0);
 }
 .bars dt {
   font-size: 0.95em;
