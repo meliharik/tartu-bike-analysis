@@ -70,10 +70,10 @@ The first version is kept on the branch [`v1-2025`](https://github.com/meliharik
 
 | Source | What | Licence |
 | --- | --- | --- |
-| Tartu City Government | Rides of July 2019, GPS points of 18, 19, 25 and 26 July | CC BY 3.0 |
+| [Tartu City Government](https://andmed.eesti.ee/datasets/tartu-linnavalitsuse-andmekogud-rattaringlus) | Rides of July 2019, GPS points of 18, 19, 25 and 26 July | CC BY-SA 3.0 |
 | [Open Meteo](https://open-meteo.com) | Hourly weather | CC BY 4.0 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Streets, places, buildings, water | ODbL |
 
 The data has no information about riders. It covers one month in the middle of the holidays, so it shows how a new system starts, not an ordinary year.
 
-The code is under the MIT licence. It does not cover the photos on the page, [their authors and licences](https://github.com/meliharik/nordic-bikes/blob/main/site/photos/README.md) are listed one by one.
+The code is under the MIT licence. The numbers and drawings made from the rides keep the licence of the data, CC BY-SA 3.0. The photos on the page have [their own authors and licences](https://github.com/meliharik/nordic-bikes/blob/main/site/photos/README.md), listed one by one.

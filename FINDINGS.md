@@ -102,7 +102,7 @@ This is one month, the first one, in the middle of the holidays. It shows how a 
 
 ## Sources
 
-* Rides and GPS: Tartu City Government, CC BY 3.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.
+* Rides and GPS: Tartu City Government, CC BY-SA 3.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.
 * For the reasons: [launch on 8 June 2019 with 750 bikes](https://tartu.ee/en/news/tartu-bike-share-system-to-launch-on-8-june), [the night lock](https://mobilitylab.ut.ee/?p=1175), [the temporary stand for the concert](https://interregeurope.eu/sites/default/files/2024-11/Tartu%20smart%20bike%20share%20by%20Sven%20Tobreluts%20from%20the%20Association%20of%20Municipalities%20of%20Tartu%20County%2C%20Estonia.pdf).
 
 ## All the numbers
