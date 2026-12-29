@@ -12,7 +12,8 @@ This project belongs to [Nordic bikes](https://github.com/meliharik/nordic-bikes
 
 * **137,047 rides in 31 days.** Each bike went out seven times a day. Trondheim, a city twice the size, needed all of 2023 for a similar number.
 * **More than a third of the rides were for the ride.** 37 percent took far longer than the way needed, twice as many as in Oslo, Bergen, Trondheim or Helsinki. It was not the free trial.
-* **The motor cancels the hill.** On a regular bike a two percent slope costs 23 percent more time than the way down. On an electric bike it costs nothing that can be measured, and the bikes do not pile up at the bottom.
+* **The motor cancels the hill.** On a regular bike a two percent slope costs 23 percent more time than the way down, likely 16 to 40. On an electric bike it is 1 percent, likely −5 to 8, and the bikes do not pile up at the bottom.
+* **The evening city.** Only 31 percent of the workday rides started in rush hour, 40 percent after six in the evening.
 * **Riders pay ten percent extra for a calmer street.** A metre beside heavy traffic feels like 1.8 metres, a metre on a cycle path like 0.7.
 * **One night there was a stand called Metallica.** 178 bikes came to the concert of 18 July.
 
@@ -42,7 +43,7 @@ My master's thesis asks whether knowing the streets helps to forecast how many b
 | --- | --- |
 | `data/` | The files of the city: one workbook with the whole month, GPS points and rides of four days |
 | `analysis/` | What only Tartu needs: cleaning the workbook, matching GPS to streets, route prediction, the data of the page |
-| `docs/` | The page, served by GitHub Pages |
+| `docs/` | The page, served by GitHub Pages, with the table behind every chart in `docs/data` |
 | `results/` | Every number of the study as JSON |
 | `FINDINGS.md` | Everything that was found, in words, and the numbers behind it |
 | `run.sh` | From the raw files to the page |

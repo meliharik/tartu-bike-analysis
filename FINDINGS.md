@@ -12,7 +12,7 @@ Each bike went out 7.3 times a day. Two in three rides used the free trial that 
 
 ### No morning rush to speak of
 
-In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. A weekend day carries 84% of a workday. Students are away in July, and people were trying out something new.
+In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. Only 31% of the workday rides start in rush hour. A weekend day carries 84% of a workday. Students are away in July, and people were trying out something new.
 
 ## More than a third of the rides were for the ride
 
@@ -32,7 +32,7 @@ Researchers later used the GPS points of that day to map where the crowd went.
 
 ## The motor cancels the hill
 
-Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs 23% more time than the way down at a slope of about two percent. On an electric bike it costs nothing that can be measured.
+Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs 23% more time than the way down at a slope of about two percent, likely between 16% and 40%. On an electric bike it costs 1%, and the likely range from −5% to +8% includes nothing at all.
 
 The effect reaches the trucks. Regular bikes drift downhill and pile up at the bottom, 0.3 points for every ten metres. Electric bikes stay where they are. In Bergen, without motors, the drift is 8.0 points.
 

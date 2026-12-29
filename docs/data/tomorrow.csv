@@ -1,0 +1,14 @@
+method,explained_percent,average_miss_bikes,whole_city_miss_percent
+same hour last week,6.1,2.43,27.4
+usual level,56.3,1.73,16.8
+"usual level, scaled by the last day",57.0,1.73,15.6
+boosted trees,52.8,1.84,22.3
+"network, no graph",50.8,1.87,25.1
+station graph,52.3,1.82,22.6
+station and route graph,55.3,1.78,20.2
+"two graphs, streets hidden",54.3,1.79,21.1
+"two graphs, streets shuffled",55.0,1.78,20.5
+"borrowed, one graph, 24 days of local rides",59.3,1.63,14.3
+"tuned, one graph, 24 days of local rides",58.6,1.71,16.5
+"borrowed, two graphs, 24 days of local rides",59.4,1.63,14.1
+"tuned, two graphs, 24 days of local rides",58.5,1.72,16.5

@@ -3,7 +3,8 @@
 python analysis/page.py work/tartu context results nordic-bikes/site/data
 
 It needs the results of all other steps, and the helpers in nordic-bikes/site/make on the path. The page itself is
-built from what this file writes: tartu.json for the drawings and tartu.facts.json for the numbers in the text.
+built from what this file writes: tartu.json for the drawings, tartu.facts.json for the numbers in the text, and tartu/
+with a table for each drawing.
 """
 
 import datetime as dt
@@ -11,10 +12,11 @@ import pickle
 import sys
 from pathlib import Path
 
+import closer
 import numpy as np
 import pandas as pd
 from citymap import water
-from pack import DAYS, pack, pack_steps, read, whole, write
+from pack import DAYS, drawn, likely, pack, pack_steps, read, rounded, tidy, whole, write
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components
 from sklearn.linear_model import QuantileRegressor
@@ -250,11 +252,15 @@ def friday(m, D, F):
 def rides(m, D, F):
     t, minutes = m.trips, m.trips.dur / 60
     D["minutes"] = np.histogram(minutes, np.arange(0, 92, 2))[0].tolist()
-    D["mean"] = [round(float(minutes.mean()), 1), round(float(minutes.median()), 1)]
+    D["mean"] = drawn([minutes.mean(), minutes.median()])
     twice = t.bike.isin(m.double)
     km = np.where(twice, t.dist / 2, t.dist).sum() / 1000
     F.update(avgmin=whole(minutes.mean()), midmin=whole(minutes.median()), avgkm=f"{t.dist[~twice].mean() / 1000:.1f}")
     F.update(under5=whole((minutes < 5).mean() * 100), over60=whole((minutes > 60).mean() * 100))
+    F.update(halfmin=likely(*minutes.quantile([0.25, 0.75])), tenthmin=whole(minutes.quantile(0.9)))
+    F.update(
+        halfkm=likely(*(t.dist[~twice] / 1000).quantile([0.25, 0.75]), 1), midkm=f"{t.dist[~twice].median() / 1000:.1f}"
+    )
     F.update(totalkm=whole(round(km, -4)), totalhours=whole(round(t.dur.sum() / HOUR, -3)))
     F.update(round=whole((t.o == t.d).mean() * 100), electric=whole((t.kind == "electric").mean() * 100))
 
@@ -268,11 +274,16 @@ def rides(m, D, F):
 
     kinds = m.result("extras_tartu")["kinds"]
     D["hill"] = {
-        k: [[b["from"], b["to"], round(b["slower"], 1), b["pairs"]] for b in kinds[k]["climb"]["bands"]]
+        k: [
+            [b["from"], b["to"], drawn(b["slower"]), b["pairs"], *drawn([b["low"], b["high"]])]
+            for b in kinds[k]["climb"]["bands"]
+        ]
         for k in ("regular", "electric")
     }
     for k, bands in D["hill"].items():
-        F[f"hill_{k}"] = f"{next(b for b in bands if b[0] == 1.5)[2]:.0f}"
+        _, _, slower, _, low, high = next(b for b in bands if b[0] == 1.5)
+        F[f"hill_{k}"], F[f"hill_{k}_range"] = f"{slower:.0f}", likely(low, high)
+        F[f"hill_{k}_pairs"] = whole(kinds[k]["climb"]["pairs"])
 
 
 def needed(m, t):
@@ -385,7 +396,7 @@ def stands(m, D, F):
     t, s = m.trips, m.stands
     starts = np.bincount(t.o, minlength=len(s))
     D["stands"] = [
-        [n, int(round(x)), int(round(y)), round(float(e)), round(v / 31, 1)]
+        [n, int(round(x)), int(round(y)), round(float(e)), drawn(v / 31)]
         for n, x, y, e, v in zip(s.name, m.x, m.y, s.elev, starts.tolist())
     ]
     order = np.argsort(-starts)
@@ -497,8 +508,10 @@ def machine(m, D, F):
     here = m.result("forecast_tartu")
     last = max(near["histories"], key=lambda q: q["days"])["models"]
     F.update(ceiling=f"{here['ceiling'] * 100:.0f}", usual=f"{here['models']['usual level']['r2'] * 100:.0f}")
-    F.update(week=f"{here['models']['same hour last week']['r2'] * 100:.0f}")
-    F["borrowed"] = f"{last['borrowed, two graphs']['r2'] * 100:.0f}"
+    tomorrow = last["borrowed, two graphs"]["by_horizon"]["24"]  # the forecast made one day before
+    F.update(borrowed=whole(tomorrow["r2"] * 100), miss=whole(tomorrow["city_miss"]))
+    F["local"] = whole(last["local, two graphs"]["by_horizon"]["24"]["r2"] * 100)
+    F["usualmiss"] = whole(here["models"]["usual level"]["city_miss"])
 
     # the last week at the busiest stand, each hour foreseen one day ahead by the network from elsewhere
     q = near["sample"]
@@ -511,14 +524,138 @@ def machine(m, D, F):
     D["week"] = {"stand": q["station"], "hours": list(range(5, 24)), "days": days}
 
 
+# ---------- a closer look
+def closer_look(m, D, F):
+    """An average week, where the bikes gather during a workday, and every stand on its own."""
+    study, t = m.result("tartu"), m.trips
+    w = np.array(study["week"])
+    D["hourweek"] = [int(round(v)) for v in w.ravel()]
+    d, h = np.unravel_index(w.argmax(), w.shape)
+    F.update(weekday1=DAYS[d], weekhour1=f"{h}:00 to {h + 1}:00", weekhour1n=whole(w.max()))
+    year = study["years"][0]
+    F.update(rush=whole(year["rush_share"] * 100), free=whole(year["weekend_ratio"] * 100))
+    work = m.weekday < 5
+    F.update(nightshare=whole(year["night_share"] * 100), evening=whole((m.hour[work] >= 18).mean() * 100))
+
+    starts = np.bincount(t.o, minlength=len(m.stands))
+    D["order"] = [int(i) for i in np.argsort(-starts) if starts[i] > 31 and i != m.concert]
+    closer.tide(study["stations"], D, F)
+    closer.profiles(t.o, t.d, t.t // DAY, m.hour, t.dur, [2019], D)
+
+    done = study["cleaning"]
+    F.update(published=whole(done["rows in workbook"]), technicians=whole(done["technician records"]))
+    F.update(falsestarts=whole(done["false starts under one minute"]), oddstands=whole(done["not at a public station"]))
+    F.update(
+        repaired=whole(done["unknown starts repaired from the last stop"]),
+        over3h=whole(done["longer than three hours"]),
+    )
+    out = ("technician records", "false starts under one minute", "not at a public station", "longer than three hours")
+    F["unreadable"] = done["rows in workbook"] - sum(done[k] for k in out) - done["trips kept"]
+    F["repairedright"] = f"{done['agreement where start is known'] * 100:.1f}"
+    more = m.result("tartu_more")
+    F.update(gpsrides=whole(more["gps_rides"]), gpspoints=f"{more['gps_points'] / 1e6:.1f}")
+    F["matched"] = whole(m.result("tartu/routes")["matched"])
+
+
+# ---------- the table behind each drawing
+def tables(m, D):
+    name, r, near = m.stands.name, m.result("tartu/routes"), m.result("transfer")
+    here = m.result("forecast_tartu")["models"]
+    last = max(near["histories"], key=lambda q: q["days"])["models"]
+    clock = lambda s: f"{int(s) // HOUR % 24:02d}:{int(s) % HOUR // 60:02d}"
+    score = lambda k, v: [k, round(v["r2"] * 100, 1), round(v["mae"], 2), round(v["city_miss"], 1)]
+    taste = r["behaviour"]
+    return {
+        "bike": (
+            ["ride", "start", "from", "to", "km"],
+            [
+                [i + 1, str(pd.Timestamp((JULY + 60 * a) * 10**9))[:16], name[o], name[d], round(km / 100, 2)]
+                for i, (a, o, d, km, *_) in enumerate(D["bike"]["rides"])
+            ],
+        ),
+        "day": (
+            ["time", "rides_started_in_15_minutes", "bikes_on_the_road"],
+            [[clock(5 * HOUR + 900 * i), v, D["day"]["out"][3 * i]] for i, v in enumerate(D["day"]["hist"][:-1])],
+        ),
+        "days": (
+            ["day", "weekday", "rides", "average_temperature", "rain_mm"],
+            [[f"2019-07-{i + 1:02d}", DAYS[i % 7], v, *D["weather"][i]] for i, v in enumerate(D["days"])],
+        ),
+        "hours": (
+            ["hour", "workday_rides", "weekend_rides"],
+            [[h, a, b] for h, (a, b) in enumerate(zip(D["hours"]["workday"], D["hours"]["weekend"]))],
+        ),
+        "week": (
+            ["weekday", *(f"{h}:00" for h in range(24))],
+            [[DAYS[d], *D["hourweek"][24 * d : 24 * d + 24]] for d in range(7)],
+        ),
+        "length": (
+            ["from_minutes", "to_minutes", "rides"],
+            [[2 * i, 2 * i + 2, v] for i, v in enumerate(D["minutes"])],
+        ),
+        "hill": (
+            "bike rise_from_percent rise_to_percent extra_time_percent likely_from likely_to pairs_of_stands".split(),
+            [[k, a, b, *tidy([[v, lo, hi]])[0], n] for k, q in D["hill"].items() for a, b, v, n, lo, hi in q],
+        ),
+        "hundred": (
+            [
+                "ride",
+                "from",
+                "to",
+                "minutes",
+                "minutes_that_the_way_needs",
+                "metres_ridden",
+                "metres_of_the_likely_way",
+            ],
+            [
+                [i + 1, name[q["o"]], name[q["d"]], *rounded([q["s"] / 60, q["need"] / 60]), q["m"], q["direct"]]
+                for i, q in enumerate(D["hundred"])
+            ],
+        ),
+        "stands": closer.stand_table(m.stands, D),
+        "find": closer.stand_table(m.stands, D),
+        "tide": closer.tide_table(name, D),
+        "trips": (["stand", "other_stand", "rides_both_ways"], [[name[a], name[b], n] for a, b, n in D["pairs"]]),
+        "calm": (
+            ["part_of_the_way_percent", "real_rides", "shortest_ways"],
+            [
+                [word, round(taste[k], 1), round(taste[k + "_short"], 1)]
+                for word, k in (("on cycle paths", "bike_share"), ("on main roads", "main_share"))
+            ],
+        ),
+        "night": (
+            ["time", "bikes_arriving_in_15_minutes", "bikes_leaving"],
+            [
+                [clock(15 * HOUR + 900 * i), a, b]
+                for i, (a, b) in enumerate(zip(D["night"]["came"], D["night"]["left"]))
+            ],
+        ),
+        "way": (
+            ["method", "part_of_the_real_way_percent", "nearly_all_of_it_percent_of_rides"],
+            [[k, round(v["overlap"], 1), round(v["nearly_all"], 1)] for k, v in r["ladder"].items()],
+        ),
+        "end": (
+            ["part_of_the_ride_seen_percent", "right_on_first_guess_percent", "among_three", "typical_error_m"],
+            [[int(q["after"]), *rounded([q["top1"], q["top3"]]), round(q["error_m"])] for q in r["heading"]],
+        ),
+        "tomorrow": (
+            ["method", "explained_percent", "average_miss_bikes", "whole_city_miss_percent"],
+            [score(k, v) for k, v in here.items()]
+            + [
+                score(f"{k}, 24 days of local rides", v) for k, v in last.items() if k.startswith(("borrowed", "tuned"))
+            ],
+        ),
+    }
+
+
 def main(work, context, results, out):
     m, D, F = Month(work, context, results), {}, {}
     tracks = Tracks(m)
-    for part in (stands, street_map, when, friday, rides, in_no_hurry, bikes, guesses, machine):
+    for part in (stands, street_map, when, friday, rides, in_no_hurry, bikes, guesses, machine, closer_look):
         part(m, D, F)
     for part in (hundred, night):
         part(m, tracks, D, F)
-    write("tartu", D, F, out)
+    write("tartu", D, F, out, tables(m, D))
 
 
 if __name__ == "__main__":

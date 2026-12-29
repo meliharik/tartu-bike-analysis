@@ -1,0 +1,279 @@
+ride,start,from,to,km
+1,2019-07-09 13:27,Aura veekeskus,Sõbra,2.03
+2,2019-07-09 14:12,Sõbra,Kaare,1.51
+3,2019-07-09 15:00,Kaare,Riiamäe,1.42
+4,2019-07-09 15:32,Riiamäe,Ränilinn,4.03
+5,2019-07-09 17:16,Ränilinn,Vabadussild,5.66
+6,2019-07-09 18:13,Vabadussild,Kalda tee,3.18
+7,2019-07-09 19:26,Kalda tee,Vanemuise park,3.69
+8,2019-07-09 19:49,Vanemuise park,Raja,4.69
+9,2019-07-09 20:57,Raja,Raja,2.77
+10,2019-07-09 21:11,Raja,Lõunakeskus,0.93
+11,2019-07-09 21:19,Lõunakeskus,Lõunakeskus,0.11
+12,2019-07-09 23:33,Lõunakeskus,Tamme kool,2.69
+13,2019-07-10 00:13,Tamme kool,Tamme staadion,1.38
+14,2019-07-10 00:55,Tamme staadion,Tamme puiestee,2.34
+15,2019-07-10 06:53,Tamme puiestee,Kopli,1.71
+16,2019-07-10 13:26,Eeden,Roosi,6.21
+17,2019-07-10 14:13,Roosi,Vanemuise park,1.75
+18,2019-07-10 15:14,Vanemuise park,Tamme kool,1.65
+19,2019-07-10 17:03,Tamme kool,Tamme puiestee,2.78
+20,2019-07-10 19:14,Tamme puiestee,Vanemuise park,3.25
+21,2019-07-10 19:30,Vanemuise park,Turusild,2.02
+22,2019-07-10 19:39,Turusild,Annelinna gümnaasium,6.51
+23,2019-07-10 20:30,Annelinna gümnaasium,Soola,4.87
+24,2019-07-10 21:03,Soola,Mõisavahe,10.51
+25,2019-07-10 21:36,Mõisavahe,Annelinna kiir,2.23
+26,2019-07-10 22:18,Annelinna kiir,Annelinna kiir,4.38
+27,2019-07-10 22:50,Annelinna kiir,Annelinn,7.47
+28,2019-07-11 06:42,Annelinn,Orava,3.88
+29,2019-07-11 10:34,Orava,Vahi,3.09
+30,2019-07-11 11:43,Vahi,ERM,1.59
+31,2019-07-11 12:43,ERM,Kannikese,6.43
+32,2019-07-11 13:07,Kannikese,Kannikese,3.68
+33,2019-07-11 14:28,Kannikese,Raudteejaam,3.71
+34,2019-07-11 15:17,Raudteejaam,Kannikese,4.45
+35,2019-07-11 15:45,Kannikese,Kannikese,5.09
+36,2019-07-11 17:10,Kannikese,Lõunakeskus,3.31
+37,2019-07-11 17:29,Lõunakeskus,Orava,8.31
+38,2019-07-11 18:32,Orava,J. Hurda,7.69
+39,2019-07-11 19:27,J. Hurda,Uueturu,1.69
+40,2019-07-11 19:42,Uueturu,Annelinna gümnaasium,3.12
+41,2019-07-11 21:07,Annelinna gümnaasium,Annelinna gümnaasium,7.44
+42,2019-07-11 22:17,Annelinna gümnaasium,Kivilinna,2.74
+43,2019-07-12 00:33,Kivilinna,Kivilinna,3.5
+44,2019-07-12 07:13,Kivilinna,Sepa turg,6.35
+45,2019-07-12 10:54,Sepa turg,Kuu,2.5
+46,2019-07-12 11:08,Kuu,Pargi,10.13
+47,2019-07-12 14:25,Pargi,Põllu,7.17
+48,2019-07-12 15:35,Põllu,Annelinn,6.71
+49,2019-07-12 16:19,Annelinn,Riiamäe,7.83
+50,2019-07-12 17:13,Riiamäe,Kaare,1.6
+51,2019-07-12 17:30,Kaare,Lõunakeskus,1.83
+52,2019-07-12 17:52,Lõunakeskus,Põhja puiestee,6.43
+53,2019-07-12 20:23,Põhja puiestee,Roosi,5.27
+54,2019-07-12 22:05,Roosi,Raatuse kool,1.72
+55,2019-07-12 23:28,Raatuse kool,Roosi,0.8
+56,2019-07-13 00:37,Roosi,Papli,5.4
+57,2019-07-13 06:47,Papli,Eeden,0.91
+58,2019-07-13 12:03,Eeden,AHHAA,12.95
+59,2019-07-13 14:03,AHHAA,Aleksandri,7.71
+60,2019-07-13 16:01,Aleksandri,Veeriku,2.36
+61,2019-07-13 16:17,Veeriku,Annelinna kiir,10.97
+62,2019-07-13 17:45,Annelinna kiir,Annelinna kiir,1.86
+63,2019-07-13 19:25,Annelinna kiir,Raatuse,3.06
+64,2019-07-13 20:40,Raatuse,Raatuse kool,0.33
+65,2019-07-13 21:02,Raatuse kool,Vabadussild,13.58
+66,2019-07-13 21:43,Vabadussild,Raatuse kool,15.75
+67,2019-07-13 23:12,Raatuse kool,Raatuse,4.64
+68,2019-07-14 09:37,Raatuse,Näituse,1.63
+69,2019-07-14 12:21,Näituse,ERM,3.48
+70,2019-07-14 13:04,ERM,Soola,3.02
+71,2019-07-14 14:35,Soola,Kuu,1.61
+72,2019-07-14 15:16,Kuu,Kuu,1.45
+73,2019-07-14 15:26,Kuu,Kuu,1.59
+74,2019-07-14 16:25,Kuu,Uueturu,1.46
+75,2019-07-14 16:39,Uueturu,Papli,1.37
+76,2019-07-14 16:59,Papli,Uueturu,1.4
+77,2019-07-14 17:09,Uueturu,Kannikese,3.79
+78,2019-07-14 18:39,Kannikese,Vanemuise park,2.87
+79,2019-07-14 18:55,Vanemuise park,Ülejõe park,9.25
+80,2019-07-14 19:38,Ülejõe park,Kannikese,9.87
+81,2019-07-15 13:21,W. Ostwaldi,Turusild,4.0
+82,2019-07-15 13:55,Turusild,Eeden,1.34
+83,2019-07-15 14:05,Eeden,Kalda tee,7.02
+84,2019-07-15 15:43,Kalda tee,Kaunase puiestee,4.88
+85,2019-07-15 16:14,Kaunase puiestee,Mõisavahe,9.45
+86,2019-07-15 17:11,Mõisavahe,Veeriku,5.96
+87,2019-07-15 17:37,Veeriku,Tamme puiestee,3.31
+88,2019-07-15 19:08,Tamme puiestee,Raudteejaam,3.5
+89,2019-07-15 19:41,Raudteejaam,Torni,1.82
+90,2019-07-15 20:21,Torni,Aleksandri,2.58
+91,2019-07-15 20:40,Aleksandri,Tamme staadion,1.76
+92,2019-07-15 20:53,Tamme staadion,Roosi,2.56
+93,2019-07-15 21:05,Roosi,Roosi,7.77
+94,2019-07-15 21:58,Roosi,Annelinna kiir,4.65
+95,2019-07-15 22:51,Annelinna kiir,Anne saun,1.58
+96,2019-07-16 08:26,Anne saun,Vanemuise park,2.94
+97,2019-07-16 08:54,Vanemuise park,Pirogovi plats,1.52
+98,2019-07-16 11:55,Pirogovi plats,Uueturu,0.44
+99,2019-07-16 12:24,Uueturu,Torni,2.27
+100,2019-07-16 13:06,Torni,Soola,11.94
+101,2019-07-16 15:26,Soola,Ränilinn,4.53
+102,2019-07-16 17:27,Ränilinn,Karete,3.42
+103,2019-07-16 17:45,Karete,Kopli,0.79
+104,2019-07-17 07:38,Kopli,Karete,0.8
+105,2019-07-17 11:53,Karete,AHHAA,4.25
+106,2019-07-17 14:34,AHHAA,Lõunakeskus,8.78
+107,2019-07-17 15:06,Lõunakeskus,Vanemuise park,4.37
+108,2019-07-17 16:28,Vanemuise park,Aparaaditehas,0.52
+109,2019-07-17 16:41,Aparaaditehas,Pirogovi plats,1.69
+110,2019-07-17 17:02,Pirogovi plats,Raatuse,0.74
+111,2019-07-17 17:34,Raatuse,Tamme kool,3.09
+112,2019-07-17 18:19,Tamme kool,Kalda tee,6.28
+113,2019-07-17 19:26,Kalda tee,Aleksandri,4.18
+114,2019-07-17 20:13,Aleksandri,Rüütli,0.9
+115,2019-07-17 20:24,Rüütli,Rüütli,5.38
+116,2019-07-17 21:09,Rüütli,Kalda tee,2.52
+117,2019-07-17 21:20,Kalda tee,Uueturu,2.98
+118,2019-07-17 21:30,Uueturu,W. Ostwaldi,2.81
+119,2019-07-17 22:05,W. Ostwaldi,Orava,4.21
+120,2019-07-17 23:24,Orava,Orava,4.55
+121,2019-07-18 00:26,Orava,Näituse,2.22
+122,2019-07-18 06:53,Näituse,Veeriku,0.81
+123,2019-07-18 08:06,Veeriku,Karete,4.07
+124,2019-07-18 12:32,Karete,Karete,0.78
+125,2019-07-18 14:55,Karete,ERM,6.54
+126,2019-07-18 22:50,Metallica parkla,Orava,6.18
+127,2019-07-18 23:55,Orava,Veeriku,3.96
+128,2019-07-19 20:35,Sõpruse sild,Sõpruse sild,5.28
+129,2019-07-19 21:52,Sõpruse sild,Turusild,7.22
+130,2019-07-19 22:22,Turusild,Sõpruse sild,1.92
+131,2019-07-19 22:51,Sõpruse sild,Sõpruse sild,2.3
+132,2019-07-20 00:36,Sõpruse sild,TÜ raamatukogu,5.36
+133,2019-07-20 06:17,TÜ raamatukogu,Raudteejaam,1.05
+134,2019-07-20 09:42,Raudteejaam,Vanemuise park,0.68
+135,2019-07-20 10:15,Vanemuise park,Kuu,1.54
+136,2019-07-20 10:27,Kuu,Lõunakeskus,4.16
+137,2019-07-20 15:17,Lõunakeskus,Tamme puiestee,1.57
+138,2019-07-20 15:32,Tamme puiestee,Aleksandri,4.13
+139,2019-07-20 16:09,Aleksandri,Anne saun,1.83
+140,2019-07-20 16:29,Anne saun,Ihaste,4.84
+141,2019-07-20 17:44,Ihaste,Uueturu,6.28
+142,2019-07-20 18:14,Uueturu,Põhja puiestee,2.71
+143,2019-07-20 19:09,Põhja puiestee,Roosi,7.48
+144,2019-07-20 19:50,Roosi,Raudteejaam,4.62
+145,2019-07-20 20:51,Raudteejaam,Raudteejaam,1.81
+146,2019-07-20 21:25,Raudteejaam,Kannikese,2.11
+147,2019-07-20 21:33,Kannikese,Veeriku,0.89
+148,2019-07-20 21:49,Veeriku,Kannikese,0.9
+149,2019-07-20 21:53,Kannikese,W. Ostwaldi,4.39
+150,2019-07-20 22:16,W. Ostwaldi,Veeriku,1.37
+151,2019-07-20 22:35,Veeriku,Veeriku,5.06
+152,2019-07-21 09:38,Veeriku,Lõunakeskus,3.19
+153,2019-07-21 11:34,Lõunakeskus,Ränilinn,0.83
+154,2019-07-21 12:03,Ränilinn,EMÜ spordihoone,8.88
+155,2019-07-21 18:25,EMÜ spordihoone,Kopli,5.32
+156,2019-07-21 19:54,Kopli,Uueturu,4.47
+157,2019-07-21 20:17,Uueturu,Kuu,1.51
+158,2019-07-21 20:23,Kuu,TÜ raamatukogu,1.34
+159,2019-07-21 20:29,TÜ raamatukogu,Veeriku,1.82
+160,2019-07-21 21:28,Veeriku,J. Hurda,1.2
+161,2019-07-22 09:26,J. Hurda,Pirogovi plats,0.92
+162,2019-07-22 16:10,Pirogovi plats,Turusild,1.55
+163,2019-07-22 17:02,Turusild,Kaunase puiestee,2.29
+164,2019-07-22 18:41,Kaunase puiestee,Eeden,0.81
+165,2019-07-22 19:24,Eeden,Annelinna gümnaasium,1.62
+166,2019-07-22 20:04,Annelinna gümnaasium,Kaunase puiestee,1.42
+167,2019-07-22 21:26,Kaunase puiestee,Karete,6.5
+168,2019-07-22 21:48,Karete,Karete,11.08
+169,2019-07-23 07:35,Karete,Torni,5.43
+170,2019-07-23 08:04,Torni,Aleksandri,2.54
+171,2019-07-23 08:57,Aleksandri,Rüütli,0.91
+172,2019-07-23 09:07,Rüütli,Raudteejaam,3.9
+173,2019-07-23 09:54,Raudteejaam,Vanemuise park,0.77
+174,2019-07-23 11:51,Vanemuise park,Annelinna keskus,4.17
+175,2019-07-23 12:10,Annelinna keskus,Vanemuise park,4.56
+176,2019-07-23 13:47,Vanemuise park,Sepa turg,7.43
+177,2019-07-23 14:51,Sepa turg,Kaunase puiestee,5.44
+178,2019-07-23 15:22,Kaunase puiestee,Mõisavahe,1.13
+179,2019-07-23 16:27,Mõisavahe,Papli,2.44
+180,2019-07-23 17:42,Papli,Annelinna kiir,2.15
+181,2019-07-23 18:04,Annelinna kiir,Magistri,3.87
+182,2019-07-23 18:31,Magistri,J. Hurda,3.51
+183,2019-07-23 20:01,J. Hurda,Vabadussild,10.14
+184,2019-07-23 21:00,Vabadussild,Põllu,2.12
+185,2019-07-23 21:35,Põllu,Ülejõe park,3.39
+186,2019-07-23 22:00,Ülejõe park,Veeriku,2.15
+187,2019-07-23 22:12,Veeriku,Kaunase puiestee,5.2
+188,2019-07-23 22:32,Kaunase puiestee,Annelinna kiir,1.13
+189,2019-07-23 23:04,Annelinna kiir,Annelinn,0.89
+190,2019-07-23 23:25,Annelinn,Eeden,9.62
+191,2019-07-24 00:41,Eeden,Vahi,5.42
+192,2019-07-24 07:04,Vahi,Soola,3.47
+193,2019-07-24 08:13,Soola,Rahu,2.88
+194,2019-07-24 08:30,Rahu,Pirogovi plats,2.85
+195,2019-07-24 09:00,Pirogovi plats,Magistri,2.84
+196,2019-07-24 12:03,Magistri,Uueturu,0.5
+197,2019-07-24 14:10,Uueturu,Vabadussild,1.06
+198,2019-07-24 14:49,Vabadussild,Riiamäe,1.76
+199,2019-07-24 15:05,Riiamäe,Maarjamõisa,1.89
+200,2019-07-24 15:18,Maarjamõisa,Veeriku,0.79
+201,2019-07-24 15:38,Veeriku,Tulbi,1.27
+202,2019-07-24 15:58,Tulbi,Tulbi,0.02
+203,2019-07-24 16:11,Tulbi,Roosi,3.67
+204,2019-07-24 16:26,Roosi,Roosi,2.35
+205,2019-07-24 16:57,Roosi,Annelinna keskus,3.19
+206,2019-07-24 17:48,Annelinna keskus,Vabadussild,4.26
+207,2019-07-24 18:12,Vabadussild,Riiamäe,1.81
+208,2019-07-24 18:26,Riiamäe,Aparaaditehas,0.63
+209,2019-07-24 18:44,Aparaaditehas,Eeden,3.07
+210,2019-07-24 19:03,Eeden,Ihaste,3.8
+211,2019-07-24 20:02,Ihaste,Anne saun,4.83
+212,2019-07-24 21:33,Anne saun,Anne saun,15.87
+213,2019-07-24 22:46,Anne saun,Sõbra,2.64
+214,2019-07-25 10:05,Sõbra,Lõunakeskus,3.04
+215,2019-07-25 10:39,Lõunakeskus,Torni,4.68
+216,2019-07-25 15:16,Torni,Torni,5.15
+217,2019-07-26 00:52,Torni,Vabadussild,2.13
+218,2019-07-26 08:43,Vabadussild,Tähtvere spordipark,1.39
+219,2019-07-26 11:24,Tähtvere spordipark,Magistri,2.13
+220,2019-07-26 12:07,Magistri,Uueturu,0.46
+221,2019-07-26 12:17,Uueturu,Põhja puiestee,3.24
+222,2019-07-26 12:49,Põhja puiestee,Eeden,1.43
+223,2019-07-26 13:06,Eeden,Sõpruse sild,1.09
+224,2019-07-27 07:50,Sõpruse sild,Tarmeko,4.63
+225,2019-07-27 10:04,Tarmeko,Aleksandri,1.69
+226,2019-07-27 11:33,Aleksandri,Anne saun,1.83
+227,2019-07-27 11:44,Anne saun,Põhja puiestee,1.95
+228,2019-07-27 12:12,Põhja puiestee,Roosi,2.08
+229,2019-07-27 12:25,Roosi,Soola,0.78
+230,2019-07-27 12:48,Soola,Torni,3.09
+231,2019-07-27 21:16,Torni,Annelinna keskus,9.67
+232,2019-07-27 22:10,Annelinna keskus,Kvissentali,7.05
+233,2019-07-27 22:51,Kvissentali,Raudteejaam,6.48
+234,2019-07-27 23:24,Raudteejaam,Riiamäe,10.86
+235,2019-07-28 00:20,Riiamäe,Annelinna keskus,5.31
+236,2019-07-28 21:37,Annelinna keskus,Tähtvere spordipark,5.64
+237,2019-07-28 22:07,Tähtvere spordipark,Kuu,7.72
+238,2019-07-28 23:52,Kuu,Soola,9.34
+239,2019-07-29 00:41,Soola,Anne saun,1.68
+240,2019-07-29 07:22,Anne saun,Tulbi,4.95
+241,2019-07-29 07:53,Tulbi,Veeriku,0.69
+242,2019-07-29 08:17,Veeriku,AHHAA,2.73
+243,2019-07-29 09:30,AHHAA,Maarjamõisa,3.1
+244,2019-07-29 10:48,Maarjamõisa,Papli,6.88
+245,2019-07-29 11:34,Papli,Kaunase puiestee,1.88
+246,2019-07-29 13:35,Kaunase puiestee,Eeden,0.84
+247,2019-07-29 14:11,Eeden,Näituse,8.22
+248,2019-07-29 14:51,Näituse,Veeriku,0.82
+249,2019-07-29 16:41,Veeriku,Ränilinn,4.57
+250,2019-07-29 17:20,Ränilinn,Veeriku,5.11
+251,2019-07-29 19:03,Veeriku,Magistri,10.69
+252,2019-07-29 20:51,Magistri,Eeden,2.0
+253,2019-07-29 21:01,Eeden,Annelinna gümnaasium,1.43
+254,2019-07-29 21:31,Annelinna gümnaasium,Kaunase puiestee,8.59
+255,2019-07-29 22:16,Kaunase puiestee,Mõisavahe,1.21
+256,2019-07-30 14:41,Aura veekeskus,Tarmeko,1.54
+257,2019-07-30 15:37,Tarmeko,Sepa turg,1.73
+258,2019-07-30 15:53,Sepa turg,Sõpruse sild,2.41
+259,2019-07-30 16:47,Sõpruse sild,Aura veekeskus,0.95
+260,2019-07-30 17:01,Aura veekeskus,Raatuse kool,5.93
+261,2019-07-30 18:50,Raatuse kool,Ülejõe park,8.18
+262,2019-07-30 21:34,Ülejõe park,Näituse,1.89
+263,2019-07-30 22:01,Näituse,Veeriku,0.81
+264,2019-07-30 22:10,Veeriku,Riiamäe,1.99
+265,2019-07-30 22:24,Riiamäe,Sõbra,1.07
+266,2019-07-30 23:13,Sõbra,Sõbra,5.03
+267,2019-07-30 23:47,Sõbra,Põllu,6.39
+268,2019-07-31 07:56,Põllu,Orava,1.93
+269,2019-07-31 08:18,Orava,Orava,8.28
+270,2019-07-31 08:55,Orava,Karete,7.07
+271,2019-07-31 10:37,Karete,Uueturu,3.59
+272,2019-07-31 11:49,Uueturu,Kuu,2.22
+273,2019-07-31 16:48,Kuu,Kuu,0.07
+274,2019-07-31 17:26,Kuu,Kalda tee,1.94
+275,2019-07-31 18:21,Kalda tee,Orava,2.83
+276,2019-07-31 18:41,Orava,Põllu,2.08
+277,2019-07-31 18:51,Põllu,Roosi,3.11
+278,2019-07-31 19:03,Roosi,Raatuse kool,0.72

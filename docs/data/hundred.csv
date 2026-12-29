@@ -1,0 +1,101 @@
+ride,from,to,minutes,minutes_that_the_way_needs,metres_ridden,metres_of_the_likely_way
+1,Lõunakeskus,Uueturu,73.7,18.6,15265,3949
+2,Eeden,Uueturu,44.5,9.6,2080,1834
+3,Raatuse kool,Orava,5.9,7.9,1329,1392
+4,Annelinna keskus,K. E. von Baeri,34.8,18.0,5200,3765
+5,AHHAA,Rüütli,6.0,7.1,1136,1240
+6,Kuu,Magistri,52.6,9.5,2217,1808
+7,Pargi,Tähtvere spordipark,53.4,13.4,4329,2740
+8,Pirogovi plats,Pargi,33.3,7.3,1481,1250
+9,Tähtvere spordipark,Rüütli,9.1,7.3,1220,1308
+10,Postimaja,Kopli,31.8,3.9,7238,558
+11,Tulbi,Karete,20.4,17.0,3662,3631
+12,Rahu,Kuu,42.8,8.3,1350,1572
+13,Põhja puiestee,Uueturu,12.3,11.0,2221,2158
+14,Papli,Pirogovi plats,8.0,9.1,1648,1647
+15,Uueturu,Eeden,10.8,9.5,1753,1834
+16,Roosi,ERM,7.2,8.5,1478,1550
+17,Orava,Anne saun,9.5,12.3,2276,2496
+18,Annelinn,Raatuse kool,10.9,10.7,1849,2142
+19,Uueturu,Raatuse,27.1,5.5,2510,869
+20,Uueturu,Vanemuise park,34.2,5.8,1957,852
+21,Raja,Roosi,17.0,17.7,3526,3740
+22,Raatuse kool,AHHAA,7.5,7.0,1076,1251
+23,Kalda tee,Soola,6.3,9.0,1486,1722
+24,Anne saun,Mõisavahe,6.5,10.0,1816,1906
+25,Sõpruse sild,Anne saun,6.4,8.3,1292,1555
+26,Sõpruse sild,Kannikese,23.2,20.2,4282,4304
+27,Uueturu,AHHAA,4.3,4.1,551,589
+28,Karete,Lõunakeskus,17.9,16.2,2954,3392
+29,Raudteejaam,Lõunakeskus,19.5,15.4,3011,3204
+30,Annelinn,Anne saun,53.4,4.8,2267,763
+31,Annelinna gümnaasium,Anne saun,39.4,6.4,6125,1104
+32,Raudteejaam,Mõisavahe,26.7,24.0,5462,5130
+33,Magistri,Turusild,5.5,6.5,1050,1114
+34,Eeden,Kaunase puiestee,3.9,5.0,738,796
+35,Papli,Uueturu,7.9,7.3,1285,1272
+36,Roosi,Magistri,8.8,3.6,853,439
+37,Tamme kool,Uueturu,9.8,11.9,2264,2394
+38,Magistri,Vabadussild,3.1,4.8,581,713
+39,Aleksandri,Annelinna kiir,16.7,15.3,3227,3156
+40,Annelinn,Aleksandri,9.6,11.8,2235,2350
+41,Riiamäe,Raja,15.6,11.9,2325,2390
+42,Karete,Rahu,31.6,5.5,2348,915
+43,Riiamäe,Eeden,31.3,11.5,2403,2300
+44,Orava,Mõisavahe,25.8,20.0,5405,4269
+45,Kivilinna,Raatuse,43.4,10.9,3018,2182
+46,Aura veekeskus,Kuu,23.0,7.6,1687,1314
+47,Veeriku,K. E. von Baeri,8.5,7.8,1327,1413
+48,Ihaste,Eeden,12.4,17.6,3731,3788
+49,Annelinn,Sõbra,36.2,16.2,3884,3358
+50,Vahi,Eeden,27.4,21.9,4836,4744
+51,Tamme gümnaasium,Lõunakeskus,6.0,7.6,1143,1377
+52,Tamme puiestee,Aleksandri,40.8,17.3,4945,3695
+53,Annelinna kiir,Annelinna keskus,14.5,4.1,1496,586
+54,Veeriku,K. E. von Baeri,6.9,7.8,1273,1413
+55,Soola,Mõisavahe,14.9,16.3,3410,3396
+56,Anne saun,Uueturu,8.8,9.4,1638,1763
+57,Lossi,Raatuse,5.2,6.4,944,1053
+58,Orava,Pirogovi plats,36.3,8.9,1658,1614
+59,Turusild,Raatuse kool,48.2,4.9,802,781
+60,Vanemuise park,Aparaaditehas,36.3,3.5,4517,463
+61,Kaunase puiestee,Põhja puiestee,10.4,9.8,1887,1862
+62,Aparaaditehas,Raatuse,64.4,9.9,1915,1912
+63,Raatuse kool,Tähtvere spordipark,12.4,12.4,2477,2491
+64,Annelinna kiir,Eeden,5.2,8.7,1571,1673
+65,Veeriku,Rahu,49.5,14.4,3377,3039
+66,Kuu,Lõunakeskus,24.4,18.7,4104,3952
+67,K. E. von Baeri,Kaare,14.3,12.4,2351,2447
+68,Papli,Roosi,6.8,7.7,1407,1409
+69,Veeriku,Pargi,14.5,12.0,2567,2448
+70,Postimaja,Uueturu,10.9,18.1,3716,3880
+71,Veeriku,Vanemuise park,6.7,8.0,1380,1516
+72,Uueturu,Tarmeko,8.0,10.1,1790,1990
+73,Näituse,Tamme gümnaasium,13.0,12.3,2326,2494
+74,Annelinn,Soola,10.4,11.2,2280,2252
+75,Põhja puiestee,Pirogovi plats,12.6,12.8,2296,2538
+76,Uueturu,Roosi,4.0,5.0,633,757
+77,Aparaaditehas,Lõunakeskus,40.2,13.5,6082,2755
+78,Postimaja,Tarmeko,10.5,14.6,3110,3091
+79,Eeden,Kivilinna,49.7,8.1,3658,1471
+80,Tamme kool,Aparaaditehas,14.5,6.7,1093,1200
+81,Uueturu,Raja,15.8,14.9,2861,3004
+82,Vabadussild,Uueturu,7.0,6.4,962,1051
+83,Pirogovi plats,Kuu,21.8,9.2,2184,1722
+84,Pirogovi plats,Riiamäe,7.0,5.9,1126,916
+85,Pirogovi plats,Soola,34.5,4.9,768,761
+86,Rüütli,Soola,49.2,5.6,2976,928
+87,Tähtvere spordipark,AHHAA,25.8,13.1,2379,2672
+88,Kaunase puiestee,Tamme gümnaasium,33.2,26.1,7623,5567
+89,J. Hurda,Aleksandri,6.6,8.9,1506,1634
+90,Riiamäe,Annelinn,13.4,14.5,2878,2961
+91,Rüütli,Tulbi,8.8,12.5,2303,2465
+92,Annelinn,Annelinna gümnaasium,23.1,3.1,6082,369
+93,Soola,ERM,31.3,11.8,6348,2321
+94,Raatuse,Kalda tee,6.8,9.1,1573,1770
+95,K. E. von Baeri,ERM,45.0,13.0,8696,2570
+96,Postimaja,Eeden,24.0,21.3,6350,4617
+97,Annelinn,Annelinna gümnaasium,22.9,3.1,3533,369
+98,Sõbra,Näituse,6.7,9.2,1683,1762
+99,K. E. von Baeri,Pirogovi plats,14.7,4.1,880,541
+100,Uueturu,Papli,5.2,7.2,1210,1272
