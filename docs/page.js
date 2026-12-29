@@ -1,4 +1,4 @@
-import { $, $$, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, columns, week, pick, legend, frame, tip, untip, stationMap, decode, trace, fit, lin, ticks, Exposure, chrome, COLOR, NAME, INK, QUIET, DAYS, MONTHS, numbers, esc } from './site.js';
+import { $, $$, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, columns, week, pick, legend, frame, tip, untip, stationMap, decode, trace, fit, lin, ticks, Exposure, chrome, settle, COLOR, NAME, INK, QUIET, DAYS, MONTHS, numbers, esc } from './site.js';
 
 const D = await load('page.json'), T = D.cities.tartu, Q = D.routes, M = D.more, WHITE = COLOR.tartu, DIM = '#7d7d7a';
 chrome();
@@ -154,3 +154,5 @@ if ($('#ladder')) {
   $$('#ladder .track').forEach(t => t.append(h('div', { class: 'zero', style: `left:${f.ceiling * 100 / top * 100}%;background:repeating-linear-gradient(#8f8f8c 0 3px,transparent 3px 6px)` })));
 }
 if ($('#transfer') && D.transfer) borrowing($('#transfer'), D.transfer);
+
+settle();

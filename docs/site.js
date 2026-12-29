@@ -191,6 +191,17 @@ export function borrowing(host, T) {
   lines(host, { right: 156, series: S, x: { dom: [0, Math.max(...x) + 1], ticks: x.filter(d => d !== 2), fmt: String, tip: d => `${d} ${d === 1 ? 'day' : 'days'} of history`, label: 'Days of history in Tartu' }, y: { dom: [lo, hi], ticks: t, fmt: q => q + '%', tip: q => num(q, 1) + '%', base: lo } });
 }
 
+// ---------- a link to a section lands on it, also when charts that come later push it down
+export function settle() {
+  const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!t) return;
+  const go = () => t.scrollIntoView({ behavior: 'instant' }), ro = new ResizeObserver(go), stop = () => ro.disconnect();
+  go();
+  ro.observe(document.body);
+  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, stop, { once: true, passive: true });
+  setTimeout(stop, 3000);
+}
+
 // ---------- the numbers behind a chart, on demand
 export function numbers(host, make) {
   const fig = host.closest('figure');
