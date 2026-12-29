@@ -1,4 +1,4 @@
-import { $, $$, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, columns, week, pick, legend, frame, tip, untip, stationMap, decode, trace, fit, lin, ticks, Exposure, chrome, settle, COLOR, NAME, INK, QUIET, DAYS, MONTHS, numbers, esc } from './site.js';
+import { $, $$, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, columns, week, pick, legend, frame, tip, untip, stationMap, decode, trace, fit, lin, ticks, Exposure, chrome, settle, COLOR, NAME, INK, QUIET, DAYS, MONTHS, numbers, esc } from './site.js?v=712a9356';
 
 const D = await load('page.json'), T = D.cities.tartu, Q = D.routes, M = D.more, WHITE = COLOR.tartu, DIM = '#7d7d7a';
 chrome();

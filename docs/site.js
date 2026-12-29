@@ -40,8 +40,9 @@ export function s(tag, at = {}, ...kids) {
 const text = (x, y, t, at = {}) => { const e = s('text', { x, y, ...at }); e.textContent = t; return e; };
 
 const cache = new Map();
+const MARK = new URL(import.meta.url).search; // the same mark as on this file, see build.py
 export const load = name => {
-  if (!cache.has(name)) cache.set(name, fetch('data/' + name).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json(); }));
+  if (!cache.has(name)) cache.set(name, fetch('data/' + name + MARK).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json(); }));
   return cache.get(name);
 };
 export function whenNear(node, run, margin = '600px') {
