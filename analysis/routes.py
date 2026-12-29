@@ -870,45 +870,23 @@ def main(data, ctx, out):
 
     out.mkdir(parents=True, exist_ok=True)
     (out / "routes.json").write_text(json.dumps(clean_json(res), ensure_ascii=False, indent=1))
-    show = demo(W, te, o1, o5, sp, chosen, Q, YB, FB, IB)
-    (out / "route_demo.json").write_text(json.dumps(clean_json(show), ensure_ascii=False, separators=(",", ":")))
+    # every test ride with what the machine thought about it, for the page
+    rides = {
+        "ride": te,
+        "trip": [int(W.tid[i]) for i in te],
+        "metres": W.length[te],
+        "shortest": o1,
+        "model": o5,
+        "path": chosen,
+        "belief": Q.astype("float32"),
+        "end": YB,
+        "of": IB,
+    }
+    (data / "test_rides.pkl").write_bytes(pickle.dumps(rides))
     use = np.zeros(len(st.length))
     for i in range(len(W.tid)):
         np.add.at(use, W.edges(i), 1)
     np.save(data / "street_use.npy", use)
-
-
-def demo(W, te, short, model, sp, rolled, Q, YB, FB, IB, k=14):
-    """A spread of test rides for the page: long enough to be interesting, picked by quantile of model fit."""
-    ok = np.flatnonzero((W.length[te] > 1800) & (W.length[te] < 5200))
-    order = ok[np.argsort(model[ok])]
-    pick = order[np.linspace(0.06, 0.97, k).__mul__(len(order)).astype(int)]
-    out = []
-    ll = lambda p: [[round(float(W.st.lat[n]), 5), round(float(W.st.lon[n]), 5)] for n in p]
-    for j in pick:
-        i = te[j]
-        t = W.tid[i]
-        T = W.trips.iloc[t]
-        steps = []
-        for f in STEPS:
-            m = np.flatnonzero((IB == i) & (FB == f))[0]
-            top = np.argsort(-Q[m])[:5]
-            steps.append([[int(s), round(float(Q[m, s] * 100), 1)] for s in top])
-        out.append(
-            {
-                "start": pd.to_datetime(T["t"], unit="s").strftime("%H:%M"),
-                "o": int(T["o"]),
-                "d": int(T["d"]),
-                "km": W.length[i] / 1000,
-                "short_overlap": short[j] * 100,
-                "model_overlap": model[j] * 100,
-                "ridden": ll(W.path(i)),
-                "shortest": ll(sp[i]),
-                "model": ll(rolled[j]),
-                "guess": steps,
-            }
-        )
-    return out
 
 
 if __name__ == "__main__":

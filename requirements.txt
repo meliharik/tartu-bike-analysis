@@ -1,2 +1,2 @@
-bikelab[learn,report] @ git+https://github.com/meliharik/nordic-bikes@main
+bikelab[learn,pages] @ git+https://github.com/meliharik/nordic-bikes@main
 openpyxl

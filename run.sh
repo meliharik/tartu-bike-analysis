@@ -12,10 +12,12 @@ mkdir -p "$WORK" results/tartu
 python analysis/prepare.py "$WORK"                                    # workbook and GPS files to clean tables
 python -m bikelab.prepare tartu --data work --context "$CONTEXT"      # heights and likely routes
 python analysis/match.py "$WORK" "$CONTEXT"                           # GPS points to street paths
-python -m bikelab.run tartu --data work --context "$CONTEXT" --out results --only pipeline extras exposure destination graphs forecast
+python -m bikelab.run tartu --data work --context "$CONTEXT" --out results --only pipeline extras destination graphs forecast
 python analysis/month.py work "$CONTEXT" results                      # the days of July and the concert
 python analysis/routes.py "$WORK" "$CONTEXT" results/tartu            # which way, which turn, which end
-python analysis/street_map.py "$WORK" "$CONTEXT" results/tartu        # rides on every street
 
-python nordic-bikes/report/findings.py tartu --results results --out FINDINGS.md
+# results/transfer.json, the forecast by a network from the other four cities, is made in nordic-bikes
+export PYTHONPATH=nordic-bikes/site/make
+python analysis/page.py "$WORK" "$CONTEXT" results nordic-bikes/site/data   # everything the page draws and prints
 (cd nordic-bikes/site && npm ci && node build.mjs tartu ../../docs)
+python nordic-bikes/report/findings.py tartu --results results --out FINDINGS.md

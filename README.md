@@ -41,7 +41,7 @@ My master's thesis asks whether knowing the streets helps to forecast how many b
 | Folder | Content |
 | --- | --- |
 | `data/` | The files of the city: one workbook with the whole month, GPS points and rides of four days |
-| `analysis/` | What only Tartu needs: cleaning the workbook, matching GPS to streets, route prediction |
+| `analysis/` | What only Tartu needs: cleaning the workbook, matching GPS to streets, route prediction, the data of the page |
 | `docs/` | The page, served by GitHub Pages |
 | `results/` | Every number of the study as JSON |
 | `FINDINGS.md` | Everything that was found, in words, and the numbers behind it |
