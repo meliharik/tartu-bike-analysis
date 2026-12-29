@@ -1,6 +1,6 @@
-# Tartu, first summer
+# Tartu by city bike
 
-[![Real paths of rides in Tartu on 26 July 2019](docs/cover.jpg)](https://meliharik.github.io/tartu-bike-analysis/)
+[![City bike 2240 at its stand in Tartu after rain](docs/cover.jpg)](https://meliharik.github.io/tartu-bike-analysis/)
 
 Every ride of July 2019, the first full month of Tartu's bike share, and 11,921 of them followed street by street.
 
@@ -34,7 +34,7 @@ At a single junction the model picks the right way out in 87 percent of the case
 
 ## Forecasting the stands
 
-My master's thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With one month of data no trained model beats a plain rule yet: what a stand usually does at this hour explains 56 percent of the change, the best network 55. A network that learned in Oslo, Bergen, Trondheim and Helsinki and never trained on a ride in Tartu reaches 59. The same experiment on five cities is on the [page of Nordic bikes](https://meliharik.github.io/nordic-bikes/#ml).
+My master's thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With one month of data no trained model beats a plain rule yet: what a stand usually does at this hour explains 56 percent of the change, the best network 55. A network that learned in Oslo, Bergen, Trondheim and Helsinki and never trained on a ride in Tartu reaches 59. The same experiment on five cities is on the [page of Nordic bikes](https://meliharik.github.io/nordic-bikes/#known).
 
 ## What is in here
 
@@ -43,8 +43,8 @@ My master's thesis asks whether knowing the streets helps to forecast how many b
 | `data/` | The files of the city: one workbook with the whole month, GPS points and rides of four days |
 | `analysis/` | What only Tartu needs: cleaning the workbook, matching GPS to streets, route prediction |
 | `docs/` | The page, served by GitHub Pages |
-| `results/` | Every number on the page as JSON |
-| `FINDINGS.md` | The text of the page and the tables behind its charts |
+| `results/` | Every number of the study as JSON |
+| `FINDINGS.md` | Everything that was found, in words, and the numbers behind it |
 | `run.sh` | From the raw files to the page |
 
 Everything that works for any city is in the Python package [`bikelab`](https://github.com/meliharik/nordic-bikes/tree/main/bikelab), which all projects share.
@@ -55,7 +55,7 @@ Everything that works for any city is in the Python package [`bikelab`](https://
 ./run.sh
 ```
 
-The raw files are in this repository, the street map and the weather come with the package. Plan for Python 3.11 or newer, 4 GB of memory and two to three hours, most of them for the route models.
+The raw files are in this repository, the street map and the weather come with the package. Plan for Python 3.11 and Node 22 or newer, 4 GB of memory and two to three hours, most of them for the route models.
 
 ## What is new in this version
 
@@ -76,4 +76,4 @@ The first version is kept on the branch [`v1-2025`](https://github.com/meliharik
 
 The data has no information about riders. It covers one month in the middle of the holidays, so it shows how a new system starts, not an ordinary year.
 
-The code is under the MIT licence.
+The code is under the MIT licence. It does not cover the photos on the page, [their authors and licences](https://github.com/meliharik/nordic-bikes/blob/main/site/photos/README.md) are listed one by one.

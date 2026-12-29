@@ -1,6 +1,8 @@
-# Tartu, first summer: all findings
+# Tartu by city bike: all findings
 
-The text of [the page](https://meliharik.github.io/tartu-bike-analysis/) and the numbers behind its charts. Written by `site/findings.py` in [nordic-bikes](https://github.com/meliharik/nordic-bikes) from the result files, so it always matches them.
+Every ride of July 2019, the first full month of Tartu's bike share, and 11,921 of them followed street by street.
+
+This is the long version of [the page](https://meliharik.github.io/tartu-bike-analysis/). `report/findings.py` in [nordic-bikes](https://github.com/meliharik/nordic-bikes) writes it from the result files, so its numbers always match them.
 
 ## One month here, one year there
 
@@ -8,13 +10,9 @@ Riders made 137,047 rides in July 2019. The bikes of Trondheim, a city twice the
 
 Each bike went out 7.3 times a day. Two in three rides used the free trial that came with the launch.
 
-*Chart: Rides on each day of July 2019*
-
 ### No morning rush to speak of
 
 In Oslo or Bergen the week stands on two legs, eight in the morning and four in the afternoon. In Tartu's first July the morning is a small step and the day climbs until the evening. A weekend day carries 84% of a workday. Students are away in July, and people were trying out something new.
-
-*Chart: Rides by hour and weekday*
 
 ## More than a third of the rides were for the ride
 
@@ -26,25 +24,17 @@ It was not the free trial. People with a bus card or a yearly pass wandered as o
 >
 > Expected time comes from distance and climb of the likely route. The ratio of real to expected time falls into two overlapping bell curves, a narrow one around the direct ride and a wide one far to the right. Each ride belongs to the wide one with some probability, and the share is the average of those. Rides back to the same stand are not counted here. They would add another 11% of all rides.
 
-*Chart: Share of wandering rides*
-
-*Chart: Share of wandering rides through the day, Tartu*
-
 ## For one night there was a station called Metallica
 
 On 18 July the band played on the old airfield outside the city. The data has a stand that exists only that day, named after the car park beside it. 178 bikes came before and during the show, 137 left again, 99 of them after ten at night.
 
 Researchers later used the GPS points of that day to map where the crowd went.
 
-*Chart: Bikes at the stand called Metallica parkla, 18 July 2019*
-
 ## The motor cancels the hill
 
 Tartu ran two kinds of bikes on the same hills in the same weeks, which makes it a clean experiment. On a regular bike the climb costs 23% more time than the way down at a slope of about two percent. On an electric bike it costs nothing that can be measured.
 
 The effect reaches the trucks. Regular bikes drift downhill and pile up at the bottom, 0.3 points for every ten metres. Electric bikes stay where they are. In Bergen, without motors, the drift is 8.0 points.
-
-*Chart: Extra time uphill, same pair of stations in both directions*
 
 ## Riders pay ten percent extra for a calmer street
 
@@ -53,8 +43,6 @@ On four days the bikes sent their position every 5 seconds, 1.5 million points i
 ### What a metre feels like
 
 Search for the street prices that make the cheapest path look most like the paths people rode, and you read their taste. A metre beside heavy traffic feels like 1.8 metres. A metre on a cycle path feels like 69 centimetres. Every metre of climb is worth a detour of 11 metres.
-
-*Chart: Perceived length of one metre*
 
 ## The interesting part
 
@@ -66,17 +54,11 @@ The shortest path shares 54% of the way with the real ride. Prefer streets that 
 
 That sounds modest until you ask how much two people agree. Take two rides between the same stands and they share 55% of the way. On those rides the model reaches 61%. It knows you better than the person who rode there yesterday.
 
-*Chart: Share of the real path that the prediction covers*
-
-*Chart: Fourteen test rides, from the worst guess to the best*
-
 ### Right at every corner, lost at the end
 
 Another model decides turn by turn. At a single junction it is right 87% of the time. Let it ride alone from start to end and it shares only 55% of the path. One wrong corner and every later one is asked from the wrong street. Small errors do not add up on a ride, they multiply.
 
 What helps most is memory: what others did next on the same piece of street carries 66% of the decision.
-
-*Chart: Right way out of a junction*
 
 ## Halfway there, the bike gives itself away
 
@@ -88,8 +70,6 @@ At the moment of unlocking, the first guess is right for 8% of the rides and off
 
 An operator could use this. A stand that is about to fill up is known minutes before the bikes arrive.
 
-*Chart: Right destination by share of the ride seen*
-
 ## One month is not enough to learn a city
 
 My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. My reading: the models learn the weather of particular days and mistake it for a law.
@@ -98,11 +78,7 @@ So I let the same network learn elsewhere, on millions of rides in Oslo, Bergen,
 
 With all 24 days before the test it explains 59% of the change, the rule 56% and the network trained in Tartu 55%. Extra training in Tartu made it worse, probably because a few weeks teach it the weather of just those weeks.
 
-How the two graphs work, and what they found with years of data, is on the [page about all five cities](https://meliharik.github.io/nordic-bikes/#graphs).
-
-*Chart: Explained change between hours and stations, last week of July*
-
-*Chart: The same forecast with little history*
+How the two graphs work, and what they found with years of data, is in the [findings about all five cities](https://github.com/meliharik/nordic-bikes/blob/main/FINDINGS.md#two-graphs-of-the-same-city).
 
 ## How it was made
 
@@ -112,7 +88,7 @@ A path was kept when the matched streets stayed close to the points and the ride
 
 This is one month, the first one, in the middle of the holidays. It shows how a new system starts. It does not show an ordinary year.
 
-*Chart: From the published file to the rides on this page*
+**From the published file to the rides in this report**
 
 |  |  |
 | --- | ---: |
@@ -124,7 +100,12 @@ This is one month, the first one, in the middle of the holidays. It shows how a 
 | Longer than three hours | 340 |
 | Trips kept | 137,047 |
 
-## The numbers behind the charts
+## Sources
+
+* Rides and GPS: Tartu City Government, CC BY 3.0. Weather: Open Meteo, CC BY 4.0. Map data: OpenStreetMap contributors, ODbL.
+* For the reasons: [launch on 8 June 2019 with 750 bikes](https://tartu.ee/en/news/tartu-bike-share-system-to-launch-on-8-june), [the night lock](https://mobilitylab.ut.ee/?p=1175), [the temporary stand for the concert](https://interregeurope.eu/sites/default/files/2024-11/Tartu%20smart%20bike%20share%20by%20Sven%20Tobreluts%20from%20the%20Association%20of%20Municipalities%20of%20Tartu%20County%2C%20Estonia.pdf).
+
+## All the numbers
 
 ### Tartu by year
 

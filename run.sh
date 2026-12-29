@@ -17,5 +17,5 @@ python analysis/month.py work "$CONTEXT" results                      # the days
 python analysis/routes.py "$WORK" "$CONTEXT" results/tartu            # which way, which turn, which end
 python analysis/street_map.py "$WORK" "$CONTEXT" results/tartu        # rides on every street
 
-python nordic-bikes/site/build.py --only tartu --results results --out docs
-python nordic-bikes/site/findings.py --page tartu --docs docs --results results --out FINDINGS.md
+python nordic-bikes/report/findings.py tartu --results results --out FINDINGS.md
+(cd nordic-bikes/site && npm ci && node build.mjs tartu ../../docs)
