@@ -1,4 +1,4 @@
-import { $, $$, h, s, load, whenNear, num, pct, signed, clock, lines, barRows, dotRows, columns, week, pick, legend, frame, tip, untip, stationMap, decode, trace, fit, lin, ticks, Exposure, chrome, COLOR, NAME, INK, QUIET, DAYS, MONTHS, numbers, esc } from './site.js';
+import { $, $$, h, s, load, whenNear, num, pct, signed, clock, lines, borrowing, barRows, dotRows, columns, week, pick, legend, frame, tip, untip, stationMap, decode, trace, fit, lin, ticks, Exposure, chrome, COLOR, NAME, INK, QUIET, DAYS, MONTHS, numbers, esc } from './site.js';
 
 const D = await load('page.json'), T = D.cities.tartu, Q = D.routes, M = D.more, WHITE = COLOR.tartu, DIM = '#7d7d7a';
 chrome();
@@ -8,7 +8,7 @@ const nm = Object.fromEntries(T.stations.map(q => [q.sid, q.name]));
 // ---------- hero
 const hero = new Exposure($('.hero'), { seconds: 90, trail: 4800, layout: (w, H) => w > 900 ? [{ x: w * .36, y: 70, w: w * .6, h: H - 200 }] : [{ x: 12, y: 80, w: w - 24, h: H * .5 }] });
 $('.hero .where').textContent = 'Friday 26 July 2019, every ride with a clean GPS track';
-Promise.all([load('day_tartu.json'), water]).then(([day, w]) => hero.show([{ day, water: w, color: '#cfd3d8', fade: .085 }]));
+Promise.all([load('day_tartu.json'), water]).then(([day, w]) => hero.show([{ day, water: w, color: '#cfd3d8', open: 10, fade: .085 }]));
 
 // ---------- the month
 {
@@ -153,7 +153,4 @@ if ($('#ladder')) {
   barRows($('#ladder'), R.map(([m, n]) => ({ name: n, v: f.models[m].r2 * 100, color: m === 'usual level' ? WHITE : DIM, hot: m === 'usual level' })), { min: 0, max: top, fmt: v => num(v, 1) + '%', name: '38%' });
   $$('#ladder .track').forEach(t => t.append(h('div', { class: 'zero', style: `left:${f.ceiling * 100 / top * 100}%;background:repeating-linear-gradient(#8f8f8c 0 3px,transparent 3px 6px)` })));
 }
-if ($('#transfer') && D.transfer) {
-  const H = D.transfer.histories, x = H.map(q => q.days), g = k => H.map(q => q.models[k] ? Math.max(0, q.models[k].r2 * 100) : null);
-  lines($('#transfer'), { h: 340, right: 150, series: [{ name: 'Usual level', color: DIM, dash: true, x, y: g('usual level') }, { name: 'Trained on Tartu', color: '#8a6a0c', x, y: g('local, two graphs'), dots: true }, { name: 'Trained elsewhere', color: '#c69612', x, y: g('borrowed, two graphs'), dots: true }, { name: 'Elsewhere, then tuned', color: WHITE, x, y: g('tuned, two graphs'), dots: true }], x: { dom: [0, 15], ticks: [1, 3, 7, 14], fmt: v => v === 1 ? '1 day' : v + ' days', tip: v => `${v} ${v === 1 ? 'day' : 'days'} of history`, label: 'Days of history in Tartu' }, y: { dom: [30, 65], ticks: [30, 40, 50, 60], fmt: v => v + '%', tip: v => num(v, 1) + '%', base: 30 } });
-}
+if ($('#transfer') && D.transfer) borrowing($('#transfer'), D.transfer);

@@ -182,6 +182,15 @@ export function lines(host, o) {
   });
 }
 
+// ---------- what a model trained in other cities is worth, by days of local history
+export function borrowing(host, T) {
+  const H = T.histories, x = H.map(q => q.days), g = k => H.map(q => { const v = q.models[k].r2 * 100; return v < 0 ? null : v; });
+  const S = [{ name: 'Usual level', color: QUIET, dash: true, y: g('usual level') }, { name: 'Trained in Tartu', color: COLOR.tartu, dots: true, y: g('local, two graphs') }, { name: 'Trained elsewhere', color: '#b08cff', width: 2.8, dots: true, y: g('borrowed, two graphs') }, { name: 'Elsewhere, then tuned', color: '#6e5a9e', dots: true, y: g('tuned, two graphs') }].map(q => ({ ...q, x }));
+  const v = S.flatMap(q => q.y).filter(q => q != null), lo = Math.floor(Math.min(...v) / 10) * 10, hi = Math.ceil(Math.max(...v) / 10) * 10, t = [];
+  for (let i = lo; i <= hi; i += 10) t.push(i);
+  lines(host, { right: 156, series: S, x: { dom: [0, Math.max(...x) + 1], ticks: x.filter(d => d !== 2), fmt: String, tip: d => `${d} ${d === 1 ? 'day' : 'days'} of history`, label: 'Days of history in Tartu' }, y: { dom: [lo, hi], ticks: t, fmt: q => q + '%', tip: q => num(q, 1) + '%', base: lo } });
+}
+
 // ---------- the numbers behind a chart, on demand
 export function numbers(host, make) {
   const fig = host.closest('figure');
@@ -215,10 +224,10 @@ export function barRows(host, rows, o = {}) {
 // ---------- one bar per row, cut into parts that add up to a hundred
 export function partRows(host, rows, keys, o = {}) {
   const tone = (k, c) => k.color ? `--c:${k.color}` : `--c:${c};opacity:${k.shade}`;
-  host.before(h('ul', { class: 'legend' }, keys.map(k => h('li', { style: `--c:${k.key || k.color || INK}` }, h('i', { class: 'dot', style: `opacity:${k.color ? 1 : k.shade}` }), k.name))));
+  host.before(h('ul', { class: 'legend' }, keys.map(k => h('li', { style: `--c:${k.key || k.color || INK}` }, h('i', { class: k.open ? 'ring' : 'dot', style: `opacity:${k.color ? 1 : k.shade}` }), k.name))));
   host.append(h('table', { class: 'rows', style: `--name:${o.name || '120px'};--val:${o.val || '64px'}` }, h('tbody', {}, rows.map(r => {
     let at = 0;
-    const bits = r.parts.map((v, i) => { const a = at; at += v; return v > 0 ? h('div', { class: 'fill', style: `${i ? `left:calc(${a}% + 2px);width:calc(${v}% - 2px)` : `left:0;width:${v}%;border-radius:0`};${tone(keys[i], r.color)}` }) : null; });
+    const bits = r.parts.map((v, i) => { const a = at; at += v; return v > 0 ? h('div', { class: keys[i].open ? 'fill open' : 'fill', style: `${i ? `left:calc(${a}% + 2px);width:calc(${v}% - 2px)` : `left:0;width:${v}%;border-radius:0`};${tone(keys[i], r.color)}` }) : null; });
     const row = h('tr', {}, h('td', {}, r.name), h('td', {}, h('div', { class: 'track' }, bits)), h('td', { class: 'v' }, r.say));
     row.onpointermove = e => tip(`<b>${esc(r.name)}</b>` + keys.map((k, i) => `<br>${esc(k.name)} ${num(r.parts[i])}%`).join(''), e.clientX, e.clientY);
     row.onpointerleave = untip;
@@ -241,7 +250,7 @@ export function dotRows(host, rows, o) {
     row.onpointerleave = untip;
     return row;
   }))));
-  const ax = h('div', { style: `display:grid;grid-template-columns:var(--n) 1fr;--n:${o.name || '34%'};font-size:13px;color:${QUIET}` }, h('span'), h('div', { style: 'position:relative;height:22px' }, o.ticks.map(v => h('span', { style: `position:absolute;left:${p(v)}%;transform:translateX(-50%);white-space:nowrap` }, f(v)))));
+  const ax = h('div', { class: 'axis', style: `--name:${o.name || '34%'}` }, h('span'), h('div', { style: 'position:relative;height:22px' }, o.ticks.map(v => h('span', { style: `position:absolute;left:${p(v)}%;transform:translateX(-50%);white-space:nowrap` }, f(v)))));
   host.append(ax);
   numbers(host, () => ({ head: ['', ...o.keys.map(k => k.name)], rows: rows.map(r => [r.name, ...r.vs.map(v => v == null ? '' : f(v))]) }));
 }
@@ -399,7 +408,8 @@ export class Exposure {
     this.range.max = this.span; this.range.step = 60;
     $$('.mark', this.marks).forEach(m => m.remove());
     for (const m of sets[0].marks || []) this.marks.append(h('div', { class: 'mark' + (m.right ? ' r' : ''), style: `left:${m.t / this.span * 100}%` }, h('span', {}, m.label)));
-    this.t = calm ? this.span : (this.o.from ?? 0);
+    const first = +sets[0].day.start.slice(11, 13), open = sets[0].open; // the first look starts in the middle of the morning, later rounds at the beginning
+    this.t = calm ? this.span : open == null ? 0 : (open - first + 24) % 24 * 3600;
     this.size(true);
   }
   size(force) {
@@ -472,7 +482,7 @@ export class Exposure {
     requestAnimationFrame(z => this.loop(z));
     if (!this.on || !this.seen || !this.sets.length || !this.sets[0].px || document.hidden) { this.last = 0; return; }
     const dt = this.last ? Math.min(60, q - this.last) : 16; this.last = q;
-    if (this.t < this.span) { this.step(dt / 1000 * this.span / this.o.seconds); this.rest = 0; } else if ((this.rest = (this.rest || 0) + dt) > 6000) { this.t = this.o.from ?? 0; this.rebuild(); }
+    if (this.t < this.span) { this.step(dt / 1000 * this.span / this.o.seconds); this.rest = 0; } else if ((this.rest = (this.rest || 0) + dt) > 6000) { this.t = 0; this.rebuild(); }
     this.paint();
   }
 }

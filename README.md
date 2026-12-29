@@ -34,7 +34,7 @@ At a single junction the model picks the right way out in 87 percent of the case
 
 ## Forecasting the stands
 
-My master's thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With one month of data no trained model beats a plain rule yet: what a stand usually does at this hour explains 56 percent of the change, the best network 55. The same experiment on five cities is on the [page of Nordic bikes](https://meliharik.github.io/nordic-bikes/#ml).
+My master's thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With one month of data no trained model beats a plain rule yet: what a stand usually does at this hour explains 56 percent of the change, the best network 55. A network that learned in Oslo, Bergen, Trondheim and Helsinki and never trained on a ride in Tartu reaches 59. The same experiment on five cities is on the [page of Nordic bikes](https://meliharik.github.io/nordic-bikes/#ml).
 
 ## What is in here
 
@@ -64,7 +64,7 @@ The raw files are in this repository, the street map and the weather come with t
 * Every prediction is tested on a day the model has never seen, next to simple rules it has to beat.
 * The grouping of users is gone. The data numbers the bikes, not the people.
 
-The first version is kept under the tag [`v1-2025`](https://github.com/meliharik/tartu-bike-analysis/tree/v1-2025).
+The first version is kept on the branch [`v1-2025`](https://github.com/meliharik/tartu-bike-analysis/tree/v1-2025).
 
 ## Data
 

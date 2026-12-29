@@ -92,11 +92,17 @@ An operator could use this. A stand that is about to fill up is known minutes be
 
 ## One month is not enough to learn a city
 
-My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. The models learn the weather of particular days and mistake it for a law.
+My thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With three weeks to learn from, no trained model beats a plain rule: what this stand usually does at this hour, refreshed every night. My reading: the models learn the weather of particular days and mistake it for a law.
+
+So I let the same network learn elsewhere, on millions of rides in Oslo, Bergen, Trondheim and Helsinki, and then forecast Tartu without any training there. After three days of local rides to look at, it beats the plain rule and every network trained in Tartu.
+
+With all 24 days before the test it explains 59% of the change, the rule 56% and the network trained in Tartu 55%. Extra training in Tartu made it worse, probably because a few weeks teach it the weather of just those weeks.
 
 How the two graphs work, and what they found with years of data, is on the [page about all five cities](https://meliharik.github.io/nordic-bikes/#graphs).
 
 *Chart: Explained change between hours and stations, last week of July*
+
+*Chart: The same forecast with little history*
 
 ## How it was made
 
@@ -235,3 +241,25 @@ Explained difference between stands the model has never seen, as one kind of kno
 | the streets | 30.5% |
 | the streets, shuffled | 29.7% |
 | added by the streets, points | +0.6 (−1.0 to +2.2) |
+
+### Tartu with a borrowed network
+
+Explained change in the last week of July, by days of local history. All networks use both graphs.
+
+| Days | Usual level | Trained in Tartu | Trained elsewhere | Elsewhere, then tuned |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 28.1% | below zero | 25.1% | below zero |
+| 2 | 45.0% | below zero | 26.8% | below zero |
+| 3 | 47.3% | 51.6% | 55.3% | 33.1% |
+| 7 | 51.8% | 51.9% | 58.0% | 55.3% |
+| 14 | 54.7% | 54.4% | 58.9% | 57.4% |
+| 24 | 56.3% | 54.7% | 59.4% | 58.5% |
+
+Squared error saved by the network trained elsewhere, with the 95 percent range from drawing the seven test days again:
+
+| Days | Against the usual level | Against the network trained in Tartu |
+| --- | ---: | ---: |
+| 3 | +15.2% (+5.9% to +26.1%) | +7.6% (+0.5% to +16.0%) |
+| 7 | +12.7% (+3.0% to +24.8%) | +12.6% (+5.0% to +20.6%) |
+| 14 | +9.3% (−0.4% to +19.8%) | +9.9% (+2.3% to +17.4%) |
+| 24 | +7.2% (+1.6% to +14.1%) | +10.4% (+1.5% to +18.0%) |
