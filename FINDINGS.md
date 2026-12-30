@@ -210,18 +210,29 @@ Reduction of the squared error, with the 95 percent range from drawing whole tes
 | station and route graph, against boosted trees | +5.20% (−5.61% to +16.41%) |
 | boosted trees, against usual level | −7.87% (−17.16% to +0.32%) |
 
+### What each piece of knowledge adds, one day ahead
+
+Points of explained change on top of the line before. In brackets the 95 percent range of the squared error that it removes.
+
+|  | Tartu |
+| --- | ---: |
+| the habit alone explains | 56.3% |
+| the last hours and days | −1.6 (−13.0% to +3.3%) |
+| the calendar | −0.8 (−6.0% to +2.2%) |
+| the weather | −4.5 (−23.2% to +1.9%) |
+| what is around | −0.9 (−7.2% to +3.8%) |
+
 ### How well can a stand without a past be guessed?
 
 Explained difference between stands the model has never seen, as one kind of knowledge after another is added.
 
 |  | Tartu |
 | --- | ---: |
-| place in the city | 17.8% |
-| what is around | 32.6% |
-| how busy the neighbours are | 29.8% |
-| the streets | 30.5% |
-| the streets, shuffled | 29.7% |
-| added by the streets, points | +0.6 (−1.0 to +2.2) |
+| place in the city | 18.5% |
+| what is around | 33.9% |
+| the streets | 34.9% |
+| the streets, shuffled | 34.4% |
+| added by the streets, points | +1.1 (−1.2 to +3.3) |
 
 ### Tartu with a borrowed network
 

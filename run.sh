@@ -12,7 +12,7 @@ mkdir -p "$WORK" results/tartu
 python analysis/prepare.py "$WORK"                                    # workbook and GPS files to clean tables
 python -m bikelab.prepare tartu --data work --context "$CONTEXT"      # heights and likely routes
 python analysis/match.py "$WORK" "$CONTEXT"                           # GPS points to street paths
-python -m bikelab.run tartu --data work --context "$CONTEXT" --out results --only pipeline extras destination graphs forecast
+python -m bikelab.run tartu --data work --context "$CONTEXT" --out results --only pipeline extras destination graphs forecast knowledge
 python analysis/month.py work "$CONTEXT" results                      # the days of July and the concert
 python analysis/routes.py "$WORK" "$CONTEXT" results/tartu            # which way, which turn, which end
 

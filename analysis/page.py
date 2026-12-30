@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import closer
+import machine as forecasts
 import numpy as np
 import pandas as pd
 from citymap import water
@@ -523,6 +524,12 @@ def machine(m, D, F):
         days.append({"day": date(d, "%A"), "date": d, "real": real, "model": guess})
     D["week"] = {"stand": q["station"], "hours": list(range(5, 24)), "days": days}
 
+    # kinds of stands, what each piece of knowledge adds, and the two graphs of the thesis
+    forecasts.kinds(m.result("tartu"), D, F)
+    forecasts.looks(m.result("knowledge_tartu"), here["ceiling"], D, F)
+    forecasts.two_graphs(m.result("graphs_tartu"), CENTRE, D)
+    forecasts.streets_or_not(here, F)
+
 
 # ---------- a closer look
 def closer_look(m, D, F):
@@ -615,6 +622,9 @@ def tables(m, D):
         "stands": closer.stand_table(m.stands, D),
         "find": closer.stand_table(m.stands, D),
         "tide": closer.tide_table(name, D),
+        "kinds": forecasts.kinds_table(D, m.stands),
+        "looks": forecasts.looks_table(m.result("knowledge_tartu")),
+        "graphs": forecasts.graphs_table(m.result("graphs_tartu")),
         "trips": (["stand", "other_stand", "rides_both_ways"], [[name[a], name[b], n] for a, b, n in D["pairs"]]),
         "calm": (
             ["part_of_the_way_percent", "real_rides", "shortest_ways"],

@@ -35,7 +35,7 @@ At a single junction the model picks the right way out in 87 percent of the case
 
 ## Forecasting the stands
 
-My master's thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With one month of data no trained model beats a plain rule yet: what a stand usually does at this hour explains 56 percent of the change, the best network 55. A network that learned in Oslo, Bergen, Trondheim and Helsinki and never trained on a ride in Tartu reaches 59. The same experiment on five cities is on the [page of Nordic bikes](https://meliharik.github.io/nordic-bikes/#known).
+My master's thesis asks whether knowing the streets helps to forecast how many bikes will leave each stand of Tartu. With one month of data no trained model beats a plain rule yet: what a stand usually does at this hour explains 56 percent of the change, the best network 55. A network that learned in Oslo, Bergen, Trondheim and Helsinki and never trained on a ride in Tartu reaches 59. The whole experiment on five cities has [its own page](https://meliharik.github.io/nordic-bikes/thesis/), in plain words and in technical ones.
 
 ## What is in here
 
